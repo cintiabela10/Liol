@@ -25,6 +25,10 @@ public class SessaoUsuario {
 		funcionarioLogado = null;
 	}
 	
+	static void setFuncionarioLogado(Funcionario funcionarioAtualizado) {
+		funcionarioLogado = funcionarioAtualizado;
+	}
+	
 	public static Funcionario getFuncionario() {
 		return funcionarioLogado;
 	}

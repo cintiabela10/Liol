@@ -10,7 +10,6 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -44,25 +43,15 @@ public class PlanoAlunoPanel extends JPanel {
 	private JPanel painelListaPagamentos;
 	private LocalDate dataVencimento;
 	private int proximaPosY = 265;
-	
-	/**
-	 * Construtor padrão (mantém a aba Design do WindowBuilder funcionando).
-	 */
+
 	public PlanoAlunoPanel(MenuBase menuBase, Aluno aluno) {
 		this.menuBase = menuBase;
-	    this.aluno = aluno;
+		this.aluno = aluno;
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 		setBounds(0, 0, 960, 540);
 
-		// Botão de voltar (seta no canto superior esquerdo)
 		JButton btnVoltar = new JButton("←");
-		btnVoltar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
-			}
-		
-		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
@@ -72,7 +61,12 @@ public class PlanoAlunoPanel extends JPanel {
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
 
-		// Título principal
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
+			}
+		});
+
 		JLabel lblTitulo = new JLabel("Plano do aluno");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setForeground(new Color(255, 255, 255));
@@ -80,7 +74,6 @@ public class PlanoAlunoPanel extends JPanel {
 		lblTitulo.setBounds(399, 43, 161, 20);
 		add(lblTitulo);
 
-		// COLUNA ESQUERDA: TIPO DO PLANO E INFORMAÇÕES ATUAIS ---
 		JLabel lblTipoPlano = new JLabel("Tipo do plano");
 		lblTipoPlano.setForeground(Color.WHITE);
 		lblTipoPlano.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -130,7 +123,6 @@ public class PlanoAlunoPanel extends JPanel {
 		grupoPlanos.add(rdbtnAnual);
 		add(rdbtnAnual);
 
-		// Etiquetas de Valor e Vencimento (destaque roxo)
 		lblValorAtual = new JLabel("Valor atual: R$720,00");
 		lblValorAtual.setOpaque(true);
 		lblValorAtual.setBackground(new Color(149, 117, 255));
@@ -149,20 +141,17 @@ public class PlanoAlunoPanel extends JPanel {
 		lblVencimento.setBounds(115, 340, 210, 32);
 		add(lblVencimento);
 
-		// --- COLUNA DIREITA: ÚLTIMOS PAGAMENTOS ---
 		JLabel lblUltimosPagamentos = new JLabel("Últimos pagamentos:");
 		lblUltimosPagamentos.setForeground(Color.WHITE);
 		lblUltimosPagamentos.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblUltimosPagamentos.setBounds(415, 100, 200, 25);
 		add(lblUltimosPagamentos);
 
-		// Painel interno que guarda as linhas do histórico
 		painelListaPagamentos = new JPanel();
 		painelListaPagamentos.setBackground(Color.BLACK);
 		painelListaPagamentos.setLayout(null);
 		painelListaPagamentos.setPreferredSize(new Dimension(420, 260));
 
-		// Linhas simuladas de pagamentos (UI)
 		adicionarLinhaPagamento(painelListaPagamentos, 15, "01/2025", "Trimestral", "Pago", "R$ 180,00");
 		adicionarLinhaPagamento(painelListaPagamentos, 65, "04/2025", "Trimestral", "Pago", "R$ 180,00");
 		adicionarLinhaPagamento(painelListaPagamentos, 115, "07/2025", "Trimestral", "Pago", "R$ 180,00");
@@ -177,13 +166,7 @@ public class PlanoAlunoPanel extends JPanel {
 		scrollPagamentos.getViewport().setBackground(Color.BLACK);
 		add(scrollPagamentos);
 
-		// BOTÕES INFERIORES 
 		btnEditar = new JButton("Editar");
-		btnEditar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				alternarModoEdicao(true);
-			}
-		});
 		btnEditar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnEditar.setForeground(new Color(124, 77, 255));
 		btnEditar.setBackground(new Color(240, 240, 240));
@@ -191,12 +174,13 @@ public class PlanoAlunoPanel extends JPanel {
 		btnEditar.setBounds(282, 435, 91, 21);
 		add(btnEditar);
 
-		btnSalvar = new JButton("Salvar");
-		btnSalvar.addActionListener(new ActionListener() {
+		btnEditar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				salvarAlteracaoPlano();
+				alternarModoEdicao(true);
 			}
 		});
+
+		btnSalvar = new JButton("Salvar");
 		btnSalvar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnSalvar.setForeground(Color.WHITE);
 		btnSalvar.setBackground(new Color(125, 77, 255));
@@ -207,12 +191,13 @@ public class PlanoAlunoPanel extends JPanel {
 		btnSalvar.setVisible(false);
 		add(btnSalvar);
 
-		btnRenovar = new JButton("Renovar");
-		btnRenovar.addActionListener(new ActionListener() {
+		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				renovarPlano();
+				salvarAlteracaoPlano();
 			}
 		});
+
+		btnRenovar = new JButton("Renovar");
 		btnRenovar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnRenovar.setForeground(new Color(124, 77, 255));
 		btnRenovar.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -220,19 +205,25 @@ public class PlanoAlunoPanel extends JPanel {
 		btnRenovar.setBounds(434, 435, 91, 21);
 		add(btnRenovar);
 
-		btnCancelar = new JButton("Cancelar");
-		btnCancelar.addActionListener(new ActionListener() {
+		btnRenovar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				cancelarPlano();
+				renovarPlano();
 			}
 		});
+
+		btnCancelar = new JButton("Cancelar");
 		btnCancelar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		
 		btnCancelar.setForeground(new Color(124, 77, 255));
 		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnCancelar.setEnabled(true);
 		btnCancelar.setBounds(586, 435, 91, 21);
 		add(btnCancelar);
+
+		btnCancelar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cancelarPlano();
+			}
+		});
 
 		carregarDadosPlano();
 
@@ -243,9 +234,7 @@ public class PlanoAlunoPanel extends JPanel {
 			btnCancelar.setVisible(false);
 		}
 	}
-	/**
-	 * Método auxiliar para montar cada linha da lista de pagamentos.
-	 */
+
 	private void adicionarLinhaPagamento(JPanel container, int posY, String data, String plano, String status, String valor) {
 		JPanel linha = new JPanel();
 		linha.setLayout(null);
@@ -291,28 +280,22 @@ public class PlanoAlunoPanel extends JPanel {
 			btnRemover.setBorder(new LineBorder(new Color(180, 50, 50), 1));
 			btnRemover.setFocusPainted(false);
 			btnRemover.setBounds(382, 2, 32, 24);
+			linha.add(btnRemover);
+
 			btnRemover.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					int opcao = JOptionPane.showConfirmDialog(
-						PlanoAlunoPanel.this,
-						"Deseja remover o registro de " + data + " (" + plano + ") do histórico?",
-						"Remover Pagamento",
-						JOptionPane.YES_NO_OPTION
-					);
+					int opcao = JOptionPane.showConfirmDialog(PlanoAlunoPanel.this, "Deseja remover o registro de " + data + " (" + plano + ") do histórico?", "Remover Pagamento", JOptionPane.YES_NO_OPTION);
 					if (opcao == JOptionPane.YES_OPTION) {
 						container.remove(linha);
 						reorganizarLinhasPagamento();
 					}
 				}
 			});
-			linha.add(btnRemover);
 		}
 
 		container.add(linha);
 	}
-	/**
-	 * Método auxiliar para reorganizar a tabela de planos do aluno.
-	 */	
+
 	private void reorganizarLinhasPagamento() {
 		int y = 15;
 		for (Component comp : painelListaPagamentos.getComponents()) {
@@ -324,9 +307,7 @@ public class PlanoAlunoPanel extends JPanel {
 		painelListaPagamentos.revalidate();
 		painelListaPagamentos.repaint();
 	}
-	/**
-	 * Método auxiliar para o modo de edicao.
-	 */	
+
 	private void alternarModoEdicao(boolean editando) {
 		rdbtnMensal.setEnabled(editando);
 		rdbtnTrimestral.setEnabled(editando);
@@ -387,7 +368,6 @@ public class PlanoAlunoPanel extends JPanel {
 	private void salvarAlteracaoPlano() {
 		TipoPlano novoPlano = getPlanoSelecionado();
 
-		// Caso clique em editar plano por engano ele não salva se você não mudar nenhuma informação
 		if (novoPlano == aluno.getTipoPlano()) {
 			alternarModoEdicao(false);
 			return;
@@ -396,12 +376,7 @@ public class PlanoAlunoPanel extends JPanel {
 		String nomePlano = getNomePlano(novoPlano);
 		String valorFormatado = String.format("R$ %.2f", getValorPlano(novoPlano));
 
-		int opcao = JOptionPane.showConfirmDialog(
-			this,
-			"Confirmar alteração para o plano " + nomePlano + " (" + valorFormatado + ")?",
-			"Confirmar Alteração",
-			JOptionPane.YES_NO_OPTION
-		);
+		int opcao = JOptionPane.showConfirmDialog(this, "Confirmar alteração para o plano " + nomePlano + " (" + valorFormatado + ")?", "Confirmar Alteração", JOptionPane.YES_NO_OPTION);
 
 		if (opcao != JOptionPane.YES_OPTION) {
 			selecionarRadioPlano(aluno.getTipoPlano());
@@ -420,6 +395,7 @@ public class PlanoAlunoPanel extends JPanel {
 		alternarModoEdicao(false);
 		JOptionPane.showMessageDialog(this, "Plano atualizado para " + nomePlano + " com sucesso!");
 	}
+
 	private void selecionarRadioPlano(TipoPlano plano) {
 		switch (plano) {
 		case MENSAL:
@@ -436,28 +412,18 @@ public class PlanoAlunoPanel extends JPanel {
 			break;
 		}
 	}
+
 	private void renovarPlano() {
 		TipoPlano planoAtual = getPlanoSelecionado();
 		int meses = getMesesPlano(planoAtual);
 
-		// Se o plano ainda não venceu, soma os dias que ainda faltam para acabar o plano com o plano renovado
-		LocalDate baseRenovacao;
-		if (dataVencimento.isAfter(LocalDate.now())) {
-		    baseRenovacao = dataVencimento;
-		} else {
-		    baseRenovacao = LocalDate.now();
-		}
+		LocalDate baseRenovacao = dataVencimento.isAfter(LocalDate.now()) ? dataVencimento : LocalDate.now();
 		LocalDate novoVencimento = baseRenovacao.plusMonths(meses);
 
 		String dataFormatada = novoVencimento.format(DateTimeFormatter.ofPattern("MM/yyyy"));
 		String valorFormatado = String.format("R$ %.2f", getValorPlano(planoAtual));
 
-		int opcao = JOptionPane.showConfirmDialog(
-			this,
-			"Confirmar renovação do plano " + planoAtual.name() + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada,
-			"Renovar Plano",
-			JOptionPane.YES_NO_OPTION
-		);
+		int opcao = JOptionPane.showConfirmDialog(this, "Confirmar renovação do plano " + planoAtual.name() + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada, "Renovar Plano", JOptionPane.YES_NO_OPTION);
 
 		if (opcao == JOptionPane.YES_OPTION) {
 			dataVencimento = novoVencimento;
@@ -471,13 +437,7 @@ public class PlanoAlunoPanel extends JPanel {
 	}
 
 	private void cancelarPlano() {
-		int opcao = JOptionPane.showConfirmDialog(
-			this,
-			"Tem certeza que deseja cancelar o plano deste aluno?\nA matrícula será marcada como CANCELADA.",
-			"Cancelar Plano",
-			JOptionPane.YES_NO_OPTION,
-			JOptionPane.WARNING_MESSAGE
-		);
+		int opcao = JOptionPane.showConfirmDialog(this, "Tem certeza que deseja cancelar o plano deste aluno?\nA matrícula será marcada como CANCELADA.", "Cancelar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
 		if (opcao == JOptionPane.YES_OPTION) {
 			aluno.setMatricula(StatusMatricula.CANCELADA);
@@ -542,12 +502,11 @@ public class PlanoAlunoPanel extends JPanel {
 		default: return 720.00;
 		}
 	}
-	/**
-	 * Método auxiliar para dar permissão apenas para gerente ou recepcionista.
-	 */
+
 	private boolean eGerenteOuRecepcionista() {
 		return (menuBase instanceof MenuGerentePanel) || (menuBase instanceof MenuRecepcionistaPanel);
 	}
+
 	private String getNomePlano(TipoPlano plano) {
 		switch (plano) {
 		case MENSAL:

@@ -94,7 +94,7 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
                 psPessoa.executeUpdate();
             }
 
-            salvarContato(conn, cpfLimpo, funcionario.getTelefone());
+            salvarContato(conn, cpfLimpo, normalizarTelefone(funcionario.getTelefone()));
 
             try (PreparedStatement psFunc = conn.prepareStatement(sqlFuncionario)) {
                 psFunc.setString(1, funcionario.getMatriculaFunc());
@@ -173,7 +173,7 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
                 psPessoa.executeUpdate();
             }
 
-            salvarContato(conn, cpfLimpo, funcionario.getTelefone());
+            salvarContato(conn, cpfLimpo, normalizarTelefone(funcionario.getTelefone()));
 
             try (PreparedStatement psFunc = conn.prepareStatement(sqlFuncionario)) {
                 psFunc.setString(1, funcionario.getCargo().toString());
@@ -544,6 +544,14 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
     private static char normalizarGenero(char genero) {
         char upper = Character.toUpperCase(genero);
         return (upper == 'M' || upper == 'F') ? upper : 'M';
+    }
+    
+    private static String normalizarTelefone(String telefone) {
+        String limpo = ValidadorDocumento.limparNumeros(telefone);
+        if (limpo == null || (limpo.length() != 10 && limpo.length() != 11)) {
+            return null;
+        }
+        return limpo;
     }
 
     private static int calcularIdade(Funcionario funcionario) {

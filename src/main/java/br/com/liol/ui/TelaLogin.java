@@ -6,9 +6,7 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.Serial;
 import java.net.URL;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -28,7 +26,6 @@ import br.com.liol.exceptions.NegocioException;
 
 public class TelaLogin extends JFrame {
 
-	@Serial
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPane;
 	private final JTextField textFieldEmail;
@@ -45,8 +42,8 @@ public class TelaLogin extends JFrame {
 		contentPane.setForeground(new Color(255, 255, 255));
 		contentPane.setBackground(new Color(0, 0, 0));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
 		contentPane.setLayout(null);
+		setContentPane(contentPane);
 
 		JLabel lblLogo = new JLabel();
 		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -109,12 +106,6 @@ public class TelaLogin extends JFrame {
 		contentPane.add(passwordField);
 
 		JLabel lblRecuperacaoSenha = new JLabel("<html><u>Esqueceu a senha?</u></html>");
-		lblRecuperacaoSenha.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				abrirRecuperarSenha();
-			}
-		});
 		lblRecuperacaoSenha.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		lblRecuperacaoSenha.setHorizontalAlignment(SwingConstants.CENTER);
 		lblRecuperacaoSenha.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -122,18 +113,21 @@ public class TelaLogin extends JFrame {
 		lblRecuperacaoSenha.setBounds(408, 298, 127, 25);
 		contentPane.add(lblRecuperacaoSenha);
 
-		JButton btnEntrar = criarBotaoEntrar();
-		contentPane.add(btnEntrar);
-		getRootPane().setDefaultButton(btnEntrar);
-	}
+		lblRecuperacaoSenha.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				abrirRecuperarSenha();
+			}
+		});
 
-	private JButton criarBotaoEntrar() {
 		JButton btnEntrar = new JButton("Entrar");
 		btnEntrar.setForeground(new Color(124, 77, 255));
 		btnEntrar.setBackground(new Color(255, 255, 255));
 		btnEntrar.setBounds(402, 331, 140, 40);
+		contentPane.add(btnEntrar);
+		getRootPane().setDefaultButton(btnEntrar);
+
 		btnEntrar.addActionListener(e -> autenticarUsuario());
-		return btnEntrar;
 	}
 
 	private void autenticarUsuario() {
@@ -154,12 +148,7 @@ public class TelaLogin extends JFrame {
 
 			dispose();
 		} catch (NegocioException ex) {
-			JOptionPane.showMessageDialog(
-					this,
-					ex.getMessage(),
-					"Acesso negado",
-					JOptionPane.ERROR_MESSAGE
-			);
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Acesso negado", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 

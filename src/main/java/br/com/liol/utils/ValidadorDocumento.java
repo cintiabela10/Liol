@@ -118,9 +118,18 @@ public class ValidadorDocumento {
     	return true;
     }
     
-    public static boolean isMatriculaValida(String matricula) {
+    public static boolean isMatriculaAlunoValida(String matricula) {
     	
-    	if (!matricula.matches("^ALU[0-9]+$")) {
+    	if (!matricula.matches("^ALU[0-9]{4}$")) {
+			return false;
+		}
+    	
+    	return true;
+    }
+    
+    public static boolean isMatriculaFuncionarioValida(String matricula) {
+    	
+    	if (!matricula.matches("^FUN[0-9]{4}$")) {
 			return false;
 		}
     	

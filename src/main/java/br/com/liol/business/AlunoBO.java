@@ -33,72 +33,69 @@ public class AlunoBO {
 		validarDadosPessoa(aluno);
 		validarDadosAluno(aluno);
 		
-		// Verifica se o CPF já foi cadastrado
-		Aluno alunoEncontrado = buscarPorCpf(aluno.getCpf());
+		validarCpfDuplicado(aluno.getCpf());
 		
-		if (alunoEncontrado != null) {
-			throw new NegocioException("Este CPF já está cadastrado.");
-		}
-		
-		aluno.setMatricula(StatusMatricula.ATIVA);
 		aluno.setDataInscricao(LocalDate.now());
 		
 		try {
 			AlunoDAO.inserir(aluno);
 		} catch (PersistenciaException e) {
 			e.printStackTrace();
-			throw new NegocioException("Erro ao salvar os dados do aluno.");
+			throw new NegocioException("Erro ao tentar salvar os dados do Aluno.");
 		}
 	}
 	
-	public void atualizar(Aluno alunoAlterado) throws NegocioException {
+	public void atualizar(Aluno aluno) throws NegocioException {
 		
 		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE,Cargo.RECEPCIONISTA);
 		ValidadorDocumento.validarPermissao(cargosPermitidos);
-		validarAtributosNulos(alunoAlterado);
-		validarDadosPessoa(alunoAlterado);
-		validarDadosAluno(alunoAlterado);
+		validarAtributosNulos(aluno);
+		validarDadosPessoa(aluno);
+		validarDadosAluno(aluno);
 		
-		Aluno alunoEncontrado = buscarPorMatricula(alunoAlterado.getMatriculaAluno());
+		Aluno alunoEncontrado = buscarPorMatricula(aluno.getMatriculaAluno());
 			
 		if (alunoEncontrado == null) {
 			throw new NegocioException("Aluno não encontrado.");
 		}
 		
-		if (!alunoAlterado.getCpf().equals(alunoEncontrado.getCpf())) {
+		if (!aluno.getCpf().equals(alunoEncontrado.getCpf())) {
 			throw new NegocioException("Não é permitido alterar o CPF de um aluno.");
 		}
 		
-		if (!alunoAlterado.getDataInscricao().equals(alunoEncontrado.getDataInscricao())) {
+		if (!aluno.getDataInscricao().equals(alunoEncontrado.getDataInscricao())) {
 			throw new NegocioException("Não é permitido alterar a data de inscrição de um aluno.");
 		}
 		
 		try {
-			AlunoDAO.atualizar(alunoAlterado);
+			AlunoDAO.atualizar(aluno);
 		} catch (PersistenciaException e) {
-			throw new NegocioException("Erro ao tentar atualizar os dados de: " + alunoAlterado);
+			throw new NegocioException("Erro ao tentar atualizar os dados de: " + aluno);
 		}
 	}
 	
 	public List<Aluno> listarTodos() throws NegocioException {
 		
+		ValidadorDocumento.validarPermissao();
+		
 		try {
 			List<Aluno> todosAlunos = AlunoDAO.listarTodos();
 			return todosAlunos;
 		} catch (PersistenciaException e) {
-			throw new NegocioException("Erro ao tentar listar os alunos.");
+			throw new NegocioException("Erro ao tentar listar os Alunos.");
 		}
 	}
 	
 	public List<Aluno> listarPorStatus(StatusMatricula statusMatricula) throws NegocioException {
 		
+		ValidadorDocumento.validarPermissao();
 		validarObjetoNulo(statusMatricula, "Status da Matrícula");
 		
 		try {
 			List<Aluno> alunosEncontrados = AlunoDAO.listarPorStatus(statusMatricula);
 			return alunosEncontrados;
 		} catch (PersistenciaException e) {
-			throw new NegocioException("Erro ao tentar listar os alunos por Status da Matrícula.");
+			throw new NegocioException("Erro ao tentar listar os Alunos por Status da Matrícula.");
 		}
 	}
 		
@@ -116,7 +113,7 @@ public class AlunoBO {
 			
 			return alunoEncontrado;
 		} catch (PersistenciaException e) {
-			throw new NegocioException("Erro ao buscar aluno por CPF.");
+			throw new NegocioException("Erro ao tentar buscar Aluno por CPF.");
 		}
 	}
 	
@@ -131,7 +128,7 @@ public class AlunoBO {
 			
 			return alunoEncontrado;
 		} catch (PersistenciaException e) {
-			throw new NegocioException("Erro ao buscar aluno por Matrícula.");
+			throw new NegocioException("Erro ao tentar buscar Aluno por Matrícula.");
 		}
 	}
 	
@@ -147,7 +144,7 @@ public class AlunoBO {
 			return alunosEncontrados;
 		} catch (PersistenciaException e) {
 			e.printStackTrace();
-			throw new NegocioException("Erro ao buscar por Nome.");
+			throw new NegocioException("Erro ao tentar buscar Aluno por Nome.");
 		}
 	}
 	
@@ -173,7 +170,6 @@ public class AlunoBO {
 		if (!ValidadorDocumento.isTelefoneValido(pessoa.getTelefone())) {
 			throw new NegocioException("Telefone inválido.");
 		}
-		
 	}
 	
 	private void validarDadosAluno(Aluno aluno) throws NegocioException {
@@ -204,7 +200,7 @@ public class AlunoBO {
 		// Verifica se todos os atributos da classe Aluno são nulos (Atributos int e double nunca são nulos) (Matricula e o Status dela são definidos depois)
 		validarObjetoNulo(aluno.getObjetivo(), "Objetivo");
 		validarObjetoNulo(aluno.getTipoPlano(), "Tipo do Plano");
-		
+		validarObjetoNulo(aluno.getMatricula(), "Status da Matrícula");
 	}
 	
 	private void validarStringNulo(String valor, String nomeCampo) throws NegocioException {
@@ -231,8 +227,9 @@ public class AlunoBO {
 	}
 	
 	private void validarIdade(int idade) throws NegocioException {
+		
 		if (idade < 14) {
-			throw new NegocioException("O aluno não possui a idade mínima para se matricular.");
+			throw new NegocioException("O Aluno não possui a idade mínima para se matricular.");
 		}
 	}
 	
@@ -252,8 +249,17 @@ public class AlunoBO {
 	
 	private void validarMatricula(String matricula) throws NegocioException {
 		
-		if (!ValidadorDocumento.isMatriculaValida(matricula)) {
+		if (!ValidadorDocumento.isMatriculaAlunoValida(matricula)) {
 			throw new NegocioException("Matrícula inválida");
+		}
+	}
+	
+	private void validarCpfDuplicado(String cpf) throws NegocioException {
+		
+		Aluno alunoEncontrado = buscarPorCpf(cpf);
+		
+		if (alunoEncontrado != null) {
+			throw new NegocioException("Este CPF já está cadastrado.");
 		}
 	}
 	

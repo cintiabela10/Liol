@@ -6,7 +6,10 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -15,11 +18,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
-import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.RegistroPonto;
-import java.awt.Rectangle;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 
 public class MeusPontosPanel extends JPanel {
 
@@ -27,12 +26,8 @@ public class MeusPontosPanel extends JPanel {
 	private TelaLogin telaLogin;
 	private JPanel painelListaPontos;
 	private MenuBase menuBase;
-	private Funcionario funcionario;
 	private RegistroPonto registroPonto;
 
-	/**
-	 * @wbp.parser.constructor
-	 */
 	public MeusPontosPanel() {
 		setBounds(new Rectangle(0, 0, 910, 483));
 		setBackground(new Color(0, 0, 0));
@@ -44,15 +39,8 @@ public class MeusPontosPanel extends JPanel {
 		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblTitulo.setBounds(330, 30, 300, 35);
 		add(lblTitulo);
-		
+
 		JButton btnVoltar = new JButton("←");
-		btnVoltar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (menuBase != null) {
-					menuBase.mostrarPainel(new PontoPanel(menuBase));
-				}
-			}
-		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
@@ -61,6 +49,14 @@ public class MeusPontosPanel extends JPanel {
 		btnVoltar.setFocusPainted(false);
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
+
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (menuBase != null) {
+					menuBase.mostrarPainel(new PontoPanel(menuBase));
+				}
+			}
+		});
 
 		JPanel painelMoldura = new JPanel();
 		painelMoldura.setBackground(Color.BLACK);
@@ -146,12 +142,7 @@ public class MeusPontosPanel extends JPanel {
 		painelListaPontos.repaint();
 	}
 
-	public void adicionarLinhaPonto(int indiceLinha, String data,
-			String entrada, boolean okEntrada,
-			String intervalo, boolean okIntervalo,
-			String retorno, boolean okRetorno,
-			String saida, boolean okSaida) {
-
+	public void adicionarLinhaPonto(int indiceLinha, String data, String entrada, boolean okEntrada, String intervalo, boolean okIntervalo, String retorno, boolean okRetorno, String saida, boolean okSaida) {
 		int posY = 5 + (indiceLinha * 62);
 
 		painelListaPontos.add(criarCelula(data, 0, posY, false, true));
