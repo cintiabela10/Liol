@@ -79,8 +79,6 @@ CREATE TABLE funcionarios (
   data_admissao         DATE                                NOT NULL,
   status_matricula_func ENUM('Ativo','Ferias','Licenca')    NOT NULL DEFAULT 'Ativo',
   salario               DECIMAL(10,2)                       NOT NULL DEFAULT 1542.00,
-  numero_dependentes    INT                                 NOT NULL DEFAULT 0,
-  desconto_plano_saude  DECIMAL(10,2)                       NOT NULL DEFAULT 150.00,
   fk_id_setor           INT                                 NOT NULL DEFAULT 1,
   supervisor_matricula  VARCHAR(10),
   fk_funcionario_cpf    CHAR(11)                            NOT NULL UNIQUE,
@@ -96,14 +94,6 @@ ALTER TABLE setores
   ADD CONSTRAINT fk_setor_responsavel
   FOREIGN KEY (fk_matricula_func) REFERENCES funcionarios(matricula_func)
     ON DELETE SET NULL ON UPDATE CASCADE;
-
-CREATE TABLE dependentes (
-  d_cpf              CHAR(11)    PRIMARY KEY,
-  nome_completo      VARCHAR(100) NOT NULL,
-  fk_funcionario_cpf CHAR(11)    NOT NULL,
-  FOREIGN KEY (fk_funcionario_cpf) REFERENCES funcionarios(fk_funcionario_cpf)
-    ON DELETE CASCADE ON UPDATE CASCADE
-);
 
 CREATE TABLE plano_saude (
   id_plano_saude          INT           PRIMARY KEY AUTO_INCREMENT,
