@@ -1,5 +1,7 @@
 package br.com.liol.entities;
 
+import br.com.liol.entities.enums.Cargo;
+
 public class Gerente extends Funcionario {
     private int cra;
 
@@ -11,7 +13,7 @@ public class Gerente extends Funcionario {
     public void setCra(int cra) { this.cra = cra; }
 
     @Override
-    public String getCargo() { return "Gerente"; }
+    public Cargo getCargo() { return Cargo.GERENTE; }
 
     @Override
     public String getRegistroConselho() { return String.valueOf(cra); }

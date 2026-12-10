@@ -2,9 +2,11 @@ package br.com.liol.entities;
 
 import java.time.LocalDate;
 
+import br.com.liol.entities.enums.StatusPagamento;
+
 public class Pagamento {
     private int idPagamento;
-    private String statusPagamento;
+    private StatusPagamento statusPagamento;
     private String matriculaAluno;
     private double valorPago;
     private LocalDate dataPagamento;
@@ -14,8 +16,8 @@ public class Pagamento {
     public int getIdPagamento() { return idPagamento; }
     public void setIdPagamento(int idPagamento) { this.idPagamento = idPagamento; }
 
-    public String getStatusPagamento() { return statusPagamento; }
-    public void setStatusPagamento(String statusPagamento) { this.statusPagamento = statusPagamento; }
+    public StatusPagamento getStatusPagamento() { return statusPagamento; }
+    public void setStatusPagamento(StatusPagamento statusPagamento) { this.statusPagamento = statusPagamento; }
 
     public String getMatriculaAluno() { return matriculaAluno; }
     public void setMatriculaAluno(String matriculaAluno) { this.matriculaAluno = matriculaAluno; }

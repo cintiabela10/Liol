@@ -2,11 +2,14 @@ package br.com.liol.entities;
 
 import java.time.LocalDate;
 
+import br.com.liol.entities.enums.Cargo;
+import br.com.liol.entities.enums.StatusFuncionario;
+
 public abstract class Funcionario extends Pessoa {
 
     private String matriculaFunc;
     private LocalDate dataAdmissao;
-    private String statusFuncionario;
+    private StatusFuncionario statusFuncionario;
     private double salario;
     private int idSetor;
     private String supervisorMatricula;
@@ -15,7 +18,7 @@ public abstract class Funcionario extends Pessoa {
         super();
     }
 
-    public abstract String getCargo();
+    public abstract Cargo getCargo();
     public abstract String getRegistroConselho();
 
     public String getMatriculaFunc() { return matriculaFunc; }
@@ -24,8 +27,8 @@ public abstract class Funcionario extends Pessoa {
     public LocalDate getDataAdmissao() { return dataAdmissao; }
     public void setDataAdmissao(LocalDate dataAdmissao) { this.dataAdmissao = dataAdmissao; }
 
-    public String getStatusFuncionario() { return statusFuncionario; }
-    public void setStatusFuncionario(String statusFuncionario) { this.statusFuncionario = statusFuncionario; }
+    public StatusFuncionario getStatusFuncionario() { return statusFuncionario; }
+    public void setStatusFuncionario(StatusFuncionario statusFuncionario) { this.statusFuncionario = statusFuncionario; }
 
     public double getSalario() { return salario; }
     public void setSalario(double salario) { this.salario = salario; }

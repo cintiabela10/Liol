@@ -1,5 +1,7 @@
 package br.com.liol.entities;
 
+import br.com.liol.entities.enums.Cargo;
+
 public class Recepcionista extends Funcionario {
 
     public Recepcionista() {
@@ -7,7 +9,7 @@ public class Recepcionista extends Funcionario {
     }
 
     @Override
-    public String getCargo() { return "Recepcionista"; }
+    public Cargo getCargo() { return Cargo.RECEPCIONISTA; }
 
     @Override
     public String getRegistroConselho() { return "N/A"; }

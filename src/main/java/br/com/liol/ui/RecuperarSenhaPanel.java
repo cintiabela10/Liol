@@ -7,11 +7,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.Timer;
 import javax.swing.border.LineBorder;
+
+import br.com.liol.business.RecuperarSenhaBO;
+import br.com.liol.exceptions.NegocioException;
 
 public class RecuperarSenhaPanel extends JPanel {
 
@@ -19,29 +24,24 @@ public class RecuperarSenhaPanel extends JPanel {
 	private TelaLogin telaLogin;
 	private JTextField textFieldEmail;
 	private JTextField textFieldCodigo;
+	private JButton btnReenviar;
+	private Timer timerReenvio;
+	private int segundosRestantes;
 	private JPasswordField passwordFieldNovaSenha;
+	private final RecuperarSenhaBO recuperarSenhaBO = new RecuperarSenhaBO();
 
 	public RecuperarSenhaPanel(TelaLogin telaLogin) {
 		this();
 		this.telaLogin = telaLogin;
 	}
 
-
 	public RecuperarSenhaPanel() {
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 		setBounds(0, 0, 960, 540);
 
-
 		JButton btnVoltar = new JButton("←");
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
-		btnVoltar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (telaLogin != null) {
-					telaLogin.voltarParaLogin();
-				}
-			}
-		});
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
 		btnVoltar.setForeground(new Color(124, 77, 255));
@@ -49,6 +49,15 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnVoltar.setFocusPainted(false);
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
+
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				pararTimer();
+				if (telaLogin != null) {
+					telaLogin.voltarParaLogin();
+				}
+			}
+		});
 
 		JLabel lblTitulo = new JLabel("RECUPERAÇÃO DE SENHA");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -111,14 +120,6 @@ public class RecuperarSenhaPanel extends JPanel {
 
 		JButton btnConfirmar = new JButton("Confirmar");
 		btnConfirmar.setVisible(false);
-		btnConfirmar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-
-				// TODO (Regra de Negócio): Validar o código para o e-mail informado,
-				// atualizar a senha no banco e chamar telaLogin.voltarParaLogin() ao concluir.
-			}
-		});
 		btnConfirmar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnConfirmar.setForeground(new Color(124, 77, 255));
 		btnConfirmar.setBackground(new Color(255, 255, 255));
@@ -127,25 +128,48 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnConfirmar.setBounds(410, 280, 140, 40);
 		add(btnConfirmar);
 
-		JButton btnEnviarCodigo = new JButton("Enviar Código");
-		btnEnviarCodigo.addActionListener(new ActionListener() {
+		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String email = textFieldEmail.getText();
+				try {
+					String codigoDigitado = textFieldCodigo.getText();
+					String novaSenha = new String(passwordFieldNovaSenha.getPassword());
 
-				// TODO (Regra de Negócio): Verificar se o e-mail está cadastrado e enviar o código.
-				// Executar a transição de tela abaixo apenas se o envio for bem-sucedido:
+					recuperarSenhaBO.redefinirSenha(codigoDigitado, novaSenha);
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Senha atualizada com sucesso!");
+					pararTimer();
 
-				lblEmail.setVisible(false);
-				textFieldEmail.setVisible(false);
-				btnEnviarCodigo.setVisible(false);
-
-				lblCodigo.setVisible(true);
-				textFieldCodigo.setVisible(true);
-				lblNovaSenha.setVisible(true);
-				passwordFieldNovaSenha.setVisible(true);
-				btnConfirmar.setVisible(true);
+					if (telaLogin != null) {
+						telaLogin.voltarParaLogin();
+					}
+				} catch (NegocioException ex) {
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, ex.getMessage());
+				}
 			}
 		});
+
+		btnReenviar = new JButton("Reenviar código");
+		btnReenviar.setVisible(false);
+		btnReenviar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnReenviar.setForeground(new Color(124, 77, 255));
+		btnReenviar.setBackground(Color.WHITE);
+		btnReenviar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnReenviar.setFocusPainted(false);
+		btnReenviar.setBounds(375, 335, 210, 35);
+		add(btnReenviar);
+
+		btnReenviar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					recuperarSenhaBO.reenviarCodigo();
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Um novo código foi enviado para o seu e-mail!");
+					iniciarContagemReenvio();
+				} catch (NegocioException ex) {
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, ex.getMessage());
+				}
+			}
+		});
+
+		JButton btnEnviarCodigo = new JButton("Enviar Código");
 		btnEnviarCodigo.setForeground(new Color(124, 77, 255));
 		btnEnviarCodigo.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		btnEnviarCodigo.setFocusPainted(false);
@@ -153,5 +177,58 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnEnviarCodigo.setBackground(Color.WHITE);
 		btnEnviarCodigo.setBounds(410, 206, 140, 40);
 		add(btnEnviarCodigo);
+
+		btnEnviarCodigo.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					String email = textFieldEmail.getText();
+					recuperarSenhaBO.solicitarCodigo(email);
+
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Código enviado para " + email.trim() + "!");
+
+					lblEmail.setVisible(false);
+					textFieldEmail.setVisible(false);
+					btnEnviarCodigo.setVisible(false);
+
+					lblCodigo.setVisible(true);
+					textFieldCodigo.setVisible(true);
+					lblNovaSenha.setVisible(true);
+					passwordFieldNovaSenha.setVisible(true);
+					btnConfirmar.setVisible(true);
+					btnReenviar.setVisible(true);
+					iniciarContagemReenvio();
+				} catch (NegocioException ex) {
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, ex.getMessage());
+				}
+			}
+		});
+	}
+
+	private void iniciarContagemReenvio() {
+		pararTimer();
+
+		segundosRestantes = 60;
+		btnReenviar.setEnabled(false);
+		btnReenviar.setText("Reenviar código (" + segundosRestantes + "s)");
+
+		timerReenvio = new Timer(1000, new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				segundosRestantes--;
+				if (segundosRestantes > 0) {
+					btnReenviar.setText("Reenviar código (" + segundosRestantes + "s)");
+				} else {
+					pararTimer();
+					btnReenviar.setEnabled(true);
+					btnReenviar.setText("Reenviar código");
+				}
+			}
+		});
+		timerReenvio.start();
+	}
+
+	private void pararTimer() {
+		if (timerReenvio != null && timerReenvio.isRunning()) {
+			timerReenvio.stop();
+		}
 	}
 }

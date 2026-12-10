@@ -126,7 +126,6 @@ LIOL/
 ├── .gitignore                               # Regras de arquivos locais ignorados pelo Git
 ├── database/                                # Scripts de banco de dados relacional
 │   └── schemaLiol.sql                       # Script DDL oficial do banco MySQL (tabelas, restrições, triggers e procedures)
-├── docs/                                    # Documentação acadêmica, diagramas UML e MER/DER
 └── src/
     ├── main/
     │   ├── java/
@@ -164,7 +163,6 @@ LIOL/
 | **`src/main/resources/assets`** | Armazena arquivos estáticos de mídia carregados pelo *classpath* do Maven para composição visual das telas. |
 | **`src/main/resources/config`** | Guarda os moldes de configuração (`.example`) versionados no Git, que servem de base para os arquivos reais criados localmente em cada máquina. |
 | **`database/`** | Centraliza os scripts SQL versionados para criação e manutenção da estrutura do banco de dados no MySQL. |
-| **`docs/`** | Armazena diagramas de modelagem (UML, MER/DER) e especificações técnicas da equipe. |
 
 ---
 
