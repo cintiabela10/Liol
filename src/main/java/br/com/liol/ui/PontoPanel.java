@@ -138,7 +138,7 @@ public class PontoPanel extends JPanel {
 		btnRegistrarPonto.setBounds(545, 76, 125, 21);
 		add(btnRegistrarPonto);
 
-		btnRegistrarPonto.addActionListener(e -> menuBase.mostrarPainel(new MeusPontosPanel(menuBase, null)));
+		btnRegistrarPonto.addActionListener(e -> menuBase.mostrarPainelTelaCheia(new MeusPontosPanel(menuBase, null)));
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.getViewport().setBackground(new Color(0, 0, 0));
