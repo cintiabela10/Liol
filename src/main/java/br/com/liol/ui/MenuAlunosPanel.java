@@ -236,7 +236,7 @@ public class MenuAlunosPanel extends JPanel {
 		btnCadastrar.setBounds(577, 78, 93, 21);
 		add(btnCadastrar);
 
-		btnCadastrar.addActionListener(e -> menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, null)));
+		btnCadastrar.addActionListener(e -> menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, null)));
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.getViewport().setBackground(new Color(0, 0, 0));
@@ -281,7 +281,7 @@ public class MenuAlunosPanel extends JPanel {
 				int linha = tableAlunos.getSelectedRow();
 				if (linha >= 0) {
 					Aluno aluno = model.getObjeto(linha);
-					menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
+					menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, aluno));
 				}
 			}
 		});
