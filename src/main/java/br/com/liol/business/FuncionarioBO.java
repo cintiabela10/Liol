@@ -58,7 +58,8 @@ public class FuncionarioBO {
 			throw new NegocioException("Funcionário não encontrado.");
 		}
 		
-		if (!funcionario.getCpf().equals(funcionarioEncontrado.getCpf())) {
+		String cpfLimpo = ValidadorDocumento.limparNumeros(funcionario.getCpf());
+		if (!cpfLimpo.equals(funcionarioEncontrado.getCpf())) {
 			throw new NegocioException("Não é permitido alterar o CPF de um Funcionário.");
 		}
 		
@@ -68,6 +69,10 @@ public class FuncionarioBO {
 		
 		if (!funcionario.getSenhaHash().equals(funcionarioEncontrado.getSenhaHash())) {
 			throw new NegocioException("Você não tem permissão para alterar a senha de um Funcionário.");
+		}
+		
+		if (!funcionario.getEmail().equals(funcionarioEncontrado.getEmail())) {
+			validarEmailDuplicado(funcionario.getEmail());
 		}
 		
 		if (funcionarioEncontrado.getCargo().equals(Cargo.GERENTE)) {
