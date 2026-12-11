@@ -3,6 +3,7 @@ package br.com.liol.data;
 import br.com.liol.entities.Exercicio;
 import br.com.liol.entities.ItemTreino;
 import br.com.liol.entities.Treino;
+import br.com.liol.entities.enums.AreaMuscular;
 import br.com.liol.exceptions.PersistenciaException;
 
 import java.sql.Connection;
@@ -385,7 +386,7 @@ public class TreinoDAO implements GenericDAO<Treino, Integer> {
                     Exercicio ex = new Exercicio(
                         rs.getInt("id_exercicio"),
                         rs.getString("nome_exercicio"),
-                        rs.getString("area_muscular")
+                        AreaMuscular.fromDescricao(rs.getString("area_muscular"))
                     );
                     itens.add(new ItemTreino(
                         ex,

@@ -4,6 +4,7 @@ import br.com.liol.entities.Aluno;
 import br.com.liol.entities.Exercicio;
 import br.com.liol.entities.ItemTreino;
 import br.com.liol.entities.Treino;
+import br.com.liol.entities.enums.AreaMuscular;
 import br.com.liol.entities.enums.Objetivo;
 import br.com.liol.exceptions.NegocioException;
 
@@ -21,7 +22,7 @@ public class TreinoBaseBusiness {
 
 
 
-    private record ModeloExercicio(String nome, String areaMuscular, int series, int repeticoes) {}
+    private record ModeloExercicio(String nome, AreaMuscular areaMuscular, int series, int repeticoes) {}
 
     private record ModeloTreino(String nomeLista, List<ModeloExercicio> exercicios) {}
 
@@ -31,46 +32,46 @@ public class TreinoBaseBusiness {
     static {
         MODELOS.put(Objetivo.EMAGRECIMENTO, List.of(
                 new ModeloTreino("Treino A", List.of(
-                        new ModeloExercicio("Agachamento livre", "Inferior", 3, 15),
-                        new ModeloExercicio("Supino com halteres", "Superior (Anterior)", 3, 15),
-                        new ModeloExercicio("Remada baixa", "Superior (Posterior)", 3, 15),
-                        new ModeloExercicio("Abdominal", "Superior (Anterior)", 3, 20))),
+                        new ModeloExercicio("Agachamento livre", AreaMuscular.INFERIOR, 3, 15),
+                        new ModeloExercicio("Supino com halteres", AreaMuscular.SUPERIOR_ANTERIOR, 3, 15),
+                        new ModeloExercicio("Remada baixa", AreaMuscular.SUPERIOR_POSTERIOR, 3, 15),
+                        new ModeloExercicio("Abdominal", AreaMuscular.SUPERIOR_ANTERIOR, 3, 20))),
                 new ModeloTreino("Treino B", List.of(
-                        new ModeloExercicio("Leg press", "Inferior", 3, 15),
-                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 3, 15),
-                        new ModeloExercicio("Desenvolvimento com halteres", "Superior (Anterior)", 3, 15),
-                        new ModeloExercicio("Afundo", "Inferior", 3, 12)))
+                        new ModeloExercicio("Leg press", AreaMuscular.INFERIOR, 3, 15),
+                        new ModeloExercicio("Puxada frontal", AreaMuscular.SUPERIOR_POSTERIOR, 3, 15),
+                        new ModeloExercicio("Desenvolvimento com halteres", AreaMuscular.SUPERIOR_ANTERIOR, 3, 15),
+                        new ModeloExercicio("Afundo", AreaMuscular.INFERIOR, 3, 12)))
         ));
 
         MODELOS.put(Objetivo.HIPERTROFIA, List.of(
                 new ModeloTreino("Treino A", List.of(
-                        new ModeloExercicio("Supino reto", "Superior (Anterior)", 4, 10),
-                        new ModeloExercicio("Supino inclinado", "Superior (Anterior)", 4, 10),
-                        new ModeloExercicio("Tríceps corda", "Superior (Anterior)", 3, 12),
-                        new ModeloExercicio("Tríceps testa", "Superior (Anterior)", 3, 12))),
+                        new ModeloExercicio("Supino reto", AreaMuscular.SUPERIOR_ANTERIOR, 4, 10),
+                        new ModeloExercicio("Supino inclinado", AreaMuscular.SUPERIOR_ANTERIOR, 4, 10),
+                        new ModeloExercicio("Tríceps corda", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12),
+                        new ModeloExercicio("Tríceps testa", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12))),
                 new ModeloTreino("Treino B", List.of(
-                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 4, 10),
-                        new ModeloExercicio("Remada curvada", "Superior (Posterior)", 4, 10),
-                        new ModeloExercicio("Rosca direta", "Superior (Anterior)", 3, 12),
-                        new ModeloExercicio("Rosca martelo", "Superior (Anterior)", 3, 12))),
+                        new ModeloExercicio("Puxada frontal", AreaMuscular.SUPERIOR_POSTERIOR, 4, 10),
+                        new ModeloExercicio("Remada curvada", AreaMuscular.SUPERIOR_POSTERIOR, 4, 10),
+                        new ModeloExercicio("Rosca direta", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12),
+                        new ModeloExercicio("Rosca martelo", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12))),
                 new ModeloTreino("Treino C", List.of(
-                        new ModeloExercicio("Agachamento livre", "Inferior", 4, 10),
-                        new ModeloExercicio("Leg press", "Inferior", 4, 12),
-                        new ModeloExercicio("Desenvolvimento militar", "Superior (Anterior)", 4, 10),
-                        new ModeloExercicio("Elevação lateral", "Superior (Anterior)", 3, 12)))
+                        new ModeloExercicio("Agachamento livre", AreaMuscular.INFERIOR, 4, 10),
+                        new ModeloExercicio("Leg press", AreaMuscular.INFERIOR, 4, 12),
+                        new ModeloExercicio("Desenvolvimento militar", AreaMuscular.SUPERIOR_ANTERIOR, 4, 10),
+                        new ModeloExercicio("Elevação lateral", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12)))
         ));
 
         MODELOS.put(Objetivo.CONDICIONAMENTO, List.of(
                 new ModeloTreino("Treino A", List.of(
-                        new ModeloExercicio("Agachamento livre", "Inferior", 3, 12),
-                        new ModeloExercicio("Flexão de braço", "Superior (Anterior)", 3, 12),
-                        new ModeloExercicio("Remada baixa", "Superior (Posterior)", 3, 12),
-                        new ModeloExercicio("Abdominal", "Superior (Anterior)", 3, 15))),
+                        new ModeloExercicio("Agachamento livre", AreaMuscular.INFERIOR, 3, 12),
+                        new ModeloExercicio("Flexão de braço", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12),
+                        new ModeloExercicio("Remada baixa", AreaMuscular.SUPERIOR_POSTERIOR, 3, 12),
+                        new ModeloExercicio("Abdominal", AreaMuscular.SUPERIOR_ANTERIOR, 3, 15))),
                 new ModeloTreino("Treino B", List.of(
-                        new ModeloExercicio("Leg press", "Inferior", 3, 12),
-                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 3, 12),
-                        new ModeloExercicio("Desenvolvimento com halteres", "Superior (Anterior)", 3, 12),
-                        new ModeloExercicio("Afundo", "Inferior", 3, 12)))
+                        new ModeloExercicio("Leg press", AreaMuscular.INFERIOR, 3, 12),
+                        new ModeloExercicio("Puxada frontal", AreaMuscular.SUPERIOR_POSTERIOR, 3, 12),
+                        new ModeloExercicio("Desenvolvimento com halteres", AreaMuscular.SUPERIOR_ANTERIOR, 3, 12),
+                        new ModeloExercicio("Afundo", AreaMuscular.INFERIOR, 3, 12)))
         ));
     }
 
