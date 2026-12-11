@@ -59,7 +59,8 @@ public class AlunoBO {
 			throw new NegocioException("Aluno não encontrado.");
 		}
 		
-		if (!aluno.getCpf().equals(alunoEncontrado.getCpf())) {
+		String cpfLimpo = ValidadorDocumento.limparNumeros(aluno.getCpf());
+		if (!cpfLimpo.equals(alunoEncontrado.getCpf())) {
 			throw new NegocioException("Não é permitido alterar o CPF de um aluno.");
 		}
 		
