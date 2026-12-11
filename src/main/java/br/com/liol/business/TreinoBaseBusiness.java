@@ -17,17 +17,11 @@ import java.util.Map;
 
 public class TreinoBaseBusiness {
 
-
     static final int DURACAO_TREINO_BASE_DIAS = 90;
 
-
-
     private record ModeloExercicio(String nome, AreaMuscular areaMuscular, int series, int repeticoes) {}
-
     private record ModeloTreino(String nomeLista, List<ModeloExercicio> exercicios) {}
-
     private static final Map<Objetivo, List<ModeloTreino>> MODELOS = new EnumMap<>(Objetivo.class);
-
 
     static {
         MODELOS.put(Objetivo.EMAGRECIMENTO, List.of(
@@ -75,14 +69,12 @@ public class TreinoBaseBusiness {
         ));
     }
 
-
     public List<Treino> gerarTreinoBase(Aluno aluno) throws NegocioException {
         if (aluno == null) {
             throw new NegocioException("Não é possível gerar treino base para um aluno nulo.");
         }
         return gerarTreinoBase(aluno.getObjetivo());
     }
-
 
     public List<Treino> gerarTreinoBase(Objetivo objetivo) throws NegocioException {
         if (objetivo == null) {
@@ -98,8 +90,6 @@ public class TreinoBaseBusiness {
         return treinos;
     }
 
-
-
     private Treino construirTreino(Objetivo objetivo, ModeloTreino modelo,
                                    LocalDate inicio, LocalDate fim) {
         Treino treino = new Treino();
@@ -112,7 +102,6 @@ public class TreinoBaseBusiness {
         List<ItemTreino> itens = new ArrayList<>();
         int ordem = 1;
         for (ModeloExercicio m : modelo.exercicios()) {
-
             Exercicio exercicio = new Exercicio();
             exercicio.setNomeExercicio(m.nome());
             exercicio.setAreaMuscular(m.areaMuscular());
