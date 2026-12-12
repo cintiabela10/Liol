@@ -86,8 +86,8 @@ public class MenuAlunosPanel extends JPanel {
 		add(lblPesquisar);
 
 		txtBuscar = new JTextField();
-		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255)));
-		txtBuscar.setCaretColor(new Color(192, 192, 192));
+		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		txtBuscar.setCaretColor(Color.WHITE);
 		txtBuscar.setToolTipText("Pesquisar Aluno (Nome ou CPF)");
 		txtBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtBuscar.setForeground(new Color(255, 255, 255));

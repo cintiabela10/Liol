@@ -91,6 +91,8 @@ public class TreinosPanel extends JPanel {
 		panelEditar.add(lblEditarExercicio);
 		
 		txtNomeExercicio = new JTextField();
+		txtNomeExercicio.setBorder(new LineBorder(new Color(122, 77, 255), 2));
+		txtNomeExercicio.setCaretColor(Color.WHITE);
 		txtNomeExercicio.setBounds(118, 31, 172, 23);
 		txtNomeExercicio.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtNomeExercicio.setForeground(new Color(255, 255, 255));
@@ -176,8 +178,8 @@ public class TreinosPanel extends JPanel {
 		add(lblPesquisar);
 
 		txtBuscar = new JTextField();
-		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255)));
-		txtBuscar.setCaretColor(new Color(192, 192, 192));
+		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
+		txtBuscar.setCaretColor(Color.WHITE);
 		txtBuscar.setToolTipText("Pesquisar Exercicio");
 		txtBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtBuscar.setForeground(new Color(255, 255, 255));

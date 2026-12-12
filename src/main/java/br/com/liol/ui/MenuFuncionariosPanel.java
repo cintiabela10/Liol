@@ -16,6 +16,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
@@ -32,10 +33,11 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
+import br.com.liol.business.FuncionarioBO;
 import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.enums.Cargo;
 import br.com.liol.entities.enums.StatusFuncionario;
-import br.com.liol.mock.MockupFuncionarios;
+import br.com.liol.exceptions.NegocioException;
 import br.com.liol.utils.ColunaTabela;
 import br.com.liol.utils.Filtro;
 import br.com.liol.utils.Ordenador;
@@ -84,8 +86,8 @@ public class MenuFuncionariosPanel extends JPanel {
 		add(lblPesquisar);
 
 		txtBuscar = new JTextField();
-		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255)));
-		txtBuscar.setCaretColor(new Color(192, 192, 192));
+		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		txtBuscar.setCaretColor(Color.WHITE);
 		txtBuscar.setToolTipText("Pesquisar Funcionário (Nome ou CPF)");
 		txtBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtBuscar.setForeground(new Color(255, 255, 255));
@@ -234,7 +236,7 @@ public class MenuFuncionariosPanel extends JPanel {
 		btnCadastrar.setBounds(577, 78, 93, 21);
 		add(btnCadastrar);
 
-		btnCadastrar.addActionListener(e -> menuBase.mostrarPainel(new PerfilFuncionarioPanel(menuBase, null)));
+		btnCadastrar.addActionListener(e -> menuBase.mostrarPainelTelaCheia(new PerfilFuncionarioPanel(menuBase, null)));
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.getViewport().setBackground(new Color(0, 0, 0));
@@ -279,12 +281,17 @@ public class MenuFuncionariosPanel extends JPanel {
 				int linha = tableFuncionarios.getSelectedRow();
 				if (linha >= 0) {
 					Funcionario funcionario = model.getObjeto(linha);
-					menuBase.mostrarPainel(new PerfilFuncionarioPanel(menuBase, funcionario));
+					menuBase.mostrarPainelTelaCheia(new PerfilFuncionarioPanel(menuBase, funcionario));
 				}
 			}
 		});
 
-		funcionarios = MockupFuncionarios.listar();
+		try {
+			funcionarios = new FuncionarioBO().listarTodos();
+		} catch (NegocioException e) {
+			funcionarios = new ArrayList<>();
+			JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
 		funcionariosFiltrados = new ArrayList<>(funcionarios);
 		Ordenador.ordenarAZ(funcionariosFiltrados, Funcionario::getNomeCompleto);
 		ordemCrescente = false;

@@ -19,6 +19,7 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
+import javax.swing.JComboBox;
 
 import br.com.liol.data.PlanoDAO;
 import br.com.liol.entities.Aluno;
@@ -26,9 +27,6 @@ import br.com.liol.entities.Plano;
 import br.com.liol.entities.enums.Objetivo;
 import br.com.liol.entities.enums.StatusMatricula;
 import br.com.liol.entities.enums.TipoPlano;
-
-import javax.swing.JComboBox;
-
 import br.com.liol.business.AlunoBO;
 import br.com.liol.exceptions.NegocioException;
 
@@ -45,6 +43,9 @@ public class PerfilAlunoPanel extends JPanel {
 	private JTextField textFieldPeso;
 	private JTextField textFieldAltura;
 	private JTextField textFieldEmail;
+	private JTextField textFieldCep;
+	private JTextField textFieldBairro;
+	private JTextField textFieldLogradouro;
 
 	private JRadioButton rdbtnAtiva;
 	private JRadioButton rdbtnExpirada;
@@ -57,26 +58,25 @@ public class PerfilAlunoPanel extends JPanel {
 
 	private final ButtonGroup grupoMatricula = new ButtonGroup();
 	private final ButtonGroup grupoObjetivo = new ButtonGroup();
-
+	private final ButtonGroup grupoGenero = new ButtonGroup();
 
 	private JButton btnEditar;
 	private JButton btnSalvar;
-	private JLabel lblTitulo;
-	private boolean modoCadastro;
 	private JButton btnConsultarPlano;
 	private JButton btnConsultarTreino;
-	private List<Plano> plano;
-	private JComboBox<Plano> comboBoxPlano;
+	
+	private JLabel lblTitulo;
 	private JLabel lblTreinoCadastro;
-	private JLabel lblNewLabel;
+	private JLabel lblDadosPessoais;
 	private JLabel lblCep;
-	private JTextField textFieldCep;
-	private JTextField textFieldBairro;
 	private JLabel lblBairro;
 	private JLabel lblLogradouro;
-	private JTextField textFieldLogradouro;
-	private final ButtonGroup grupoGenero = new ButtonGroup();
-
+	
+	private List<Plano> plano;
+	private JComboBox<Plano> comboBoxPlano;
+	
+	private boolean modoCadastro;
+	
 	public PerfilAlunoPanel(MenuBase menuBase, Aluno alunoRecebido) {
 		this.menuBase = menuBase;
 		this.aluno = alunoRecebido;
@@ -250,8 +250,6 @@ public class PerfilAlunoPanel extends JPanel {
 		btnSalvar.setBounds(432, 439, 91, 21);
 		add(btnSalvar);
 		
-		
-//TODO: Arrumar o botão de salvar para quando cadastramos novos alunos. Tá dando erro por conta do enum.
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
@@ -339,7 +337,6 @@ public class PerfilAlunoPanel extends JPanel {
 					    alunoBO.cadastrar(aluno);
 					    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Aluno cadastrado com sucesso!");
 					    menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
-
 					    return;
 					}
 
@@ -349,8 +346,7 @@ public class PerfilAlunoPanel extends JPanel {
 					JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Data inválida. Use o padrão AAAA-MM-DD.");
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Peso e Altura devem ser números válidos.");
-				}
-				catch (NegocioException ex) {
+				} catch (NegocioException ex) {
 				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
 				}
 			}
@@ -393,6 +389,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblAltura.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
 		textFieldAltura = new JTextField();
+		textFieldAltura.setCaretColor(Color.WHITE);
 		textFieldAltura.setBounds(140, 225, 101, 18);
 		panel.add(textFieldAltura);
 		textFieldAltura.setForeground(new Color(255, 255, 255));
@@ -414,6 +411,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblKg.setForeground(new Color(255, 255, 255));
 		
 		textFieldPeso = new JTextField();
+		textFieldPeso.setCaretColor(Color.WHITE);
 		textFieldPeso.setBounds(140, 196, 101, 18);
 		panel.add(textFieldPeso);
 		textFieldPeso.setForeground(new Color(255, 255, 255));
@@ -435,6 +433,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
 		textFieldEmail = new JTextField();
+		textFieldEmail.setCaretColor(Color.WHITE);
 		textFieldEmail.setBounds(140, 167, 131, 18);
 		panel.add(textFieldEmail);
 		textFieldEmail.setForeground(new Color(255, 255, 255));
@@ -444,6 +443,7 @@ public class PerfilAlunoPanel extends JPanel {
 		textFieldEmail.setBackground(Color.BLACK);
 		
 		textFieldLogradouro = new JTextField();
+		textFieldLogradouro.setCaretColor(Color.WHITE);
 		textFieldLogradouro.setBounds(390, 138, 231, 18);
 		panel.add(textFieldLogradouro);
 		textFieldLogradouro.setForeground(Color.WHITE);
@@ -459,6 +459,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblLogradouro.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
 		textFieldCep = new JTextField();
+		textFieldCep.setCaretColor(Color.WHITE);
 		textFieldCep.setBounds(390, 80, 80, 18);
 		panel.add(textFieldCep);
 		textFieldCep.setForeground(Color.WHITE);
@@ -468,6 +469,7 @@ public class PerfilAlunoPanel extends JPanel {
 		textFieldCep.setBackground(Color.BLACK);
 		
 		textFieldBairro = new JTextField();
+		textFieldBairro.setCaretColor(Color.WHITE);
 		textFieldBairro.setBounds(390, 109, 131, 18);
 		panel.add(textFieldBairro);
 		textFieldBairro.setForeground(Color.WHITE);
@@ -495,6 +497,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblEndereco.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
 		textFieldNome = new JTextField();
+		textFieldNome.setCaretColor(Color.WHITE);
 		textFieldNome.setBounds(140, 51, 131, 18);
 		panel.add(textFieldNome);
 		textFieldNome.setForeground(new Color(255, 255, 255));
@@ -504,6 +507,7 @@ public class PerfilAlunoPanel extends JPanel {
 		textFieldNome.setColumns(10);
 		
 		textFieldCPF = new JTextField();
+		textFieldCPF.setCaretColor(Color.WHITE);
 		textFieldCPF.setBounds(140, 80, 131, 18);
 		panel.add(textFieldCPF);
 		textFieldCPF.setForeground(new Color(255, 255, 255));
@@ -513,6 +517,7 @@ public class PerfilAlunoPanel extends JPanel {
 		textFieldCPF.setColumns(10);
 		
 		textFieldDataNasc = new JTextField();
+		textFieldDataNasc.setCaretColor(Color.WHITE);
 		textFieldDataNasc.setBounds(140, 109, 131, 18);
 		panel.add(textFieldDataNasc);
 		textFieldDataNasc.setForeground(new Color(255, 255, 255));
@@ -522,6 +527,7 @@ public class PerfilAlunoPanel extends JPanel {
 		textFieldDataNasc.setColumns(10);
 		
 		textFieldTelefone = new JTextField();
+		textFieldTelefone.setCaretColor(Color.WHITE);
 		textFieldTelefone.setBounds(140, 138, 131, 18);
 		panel.add(textFieldTelefone);
 		textFieldTelefone.setForeground(new Color(255, 255, 255));
@@ -576,11 +582,11 @@ public class PerfilAlunoPanel extends JPanel {
 		lblGenero.setBounds(20, 257, 60, 17);
 		panel.add(lblGenero);
 		
-		lblNewLabel = new JLabel("DADOS PESSOAIS");
-		lblNewLabel.setBounds(20, 20, 179, 20);
-		panel.add(lblNewLabel);
-		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel.setForeground(new Color(255, 255, 255));
+		lblDadosPessoais = new JLabel("DADOS PESSOAIS");
+		lblDadosPessoais.setBounds(20, 20, 179, 20);
+		panel.add(lblDadosPessoais);
+		lblDadosPessoais.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDadosPessoais.setForeground(new Color(255, 255, 255));
 				lblTreinoCadastro.setVisible(false);
 				comboBoxPlano.setVisible(false);
 				
@@ -660,6 +666,7 @@ public class PerfilAlunoPanel extends JPanel {
 			}
 	
 		} 
+		
 		if (modoCadastro) {
 		    alternarModoEdicao(true);
 		    btnEditar.setEnabled(false);

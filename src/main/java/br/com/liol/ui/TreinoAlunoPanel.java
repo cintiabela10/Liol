@@ -132,7 +132,7 @@ public class TreinoAlunoPanel extends JPanel {
 		btnA.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnA.setForeground(Color.WHITE);
 		btnA.setBackground(new Color(124, 77, 255));
-		btnA.setBounds(20, 41, 42, 32);
+		btnA.setBounds(20, 41, 50, 32);
 		panel.add(btnA);
 		btnA.addActionListener(e -> exibirTreino(0));
 		
@@ -140,7 +140,7 @@ public class TreinoAlunoPanel extends JPanel {
 		btnB.setForeground(Color.WHITE);
 		btnB.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnB.setBackground(new Color(124, 77, 255));
-		btnB.setBounds(76, 41, 42, 32);
+		btnB.setBounds(80, 41, 50, 32);
 		panel.add(btnB);
 		btnB.addActionListener(e -> exibirTreino(1));
 
@@ -149,7 +149,7 @@ public class TreinoAlunoPanel extends JPanel {
 		btnC.setForeground(Color.WHITE);
 		btnC.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnC.setBackground(new Color(124, 77, 255));
-		btnC.setBounds(133, 41, 42, 32);
+		btnC.setBounds(140, 41, 50, 32);
 		panel.add(btnC);
 		btnC.addActionListener(e -> exibirTreino(2));
 		
