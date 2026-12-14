@@ -9,6 +9,7 @@ import br.com.liol.entities.Funcionario;
 import br.com.liol.exceptions.NegocioException;
 import br.com.liol.exceptions.PersistenciaException;
 import br.com.liol.service.EmailService;
+import br.com.liol.utils.Seguranca;
 
 public class RecuperarSenhaBO {
 
@@ -87,7 +88,8 @@ public class RecuperarSenhaBO {
 			throw new NegocioException("Código de verificação inválido! Confira o código enviado no seu e-mail.");
 		}
 		try {
-			funcionarioDAO.atualizarSenha(this.emailValidado, novaSenha.trim());
+			String senhaHash = Seguranca.gerarHash(novaSenha.trim());
+			funcionarioDAO.atualizarSenha(this.emailValidado, senhaHash);
 			
 			this.emailValidado = null;
 			this.codigoGerado = null;

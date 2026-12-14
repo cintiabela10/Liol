@@ -6,8 +6,11 @@ import br.com.liol.entities.Gerente;
 import br.com.liol.entities.Instrutor;
 import br.com.liol.entities.Pessoa;
 import br.com.liol.entities.enums.Cargo;
+import br.com.liol.entities.enums.StatusFuncionario;
 import br.com.liol.exceptions.NegocioException;
 import br.com.liol.exceptions.PersistenciaException;
+import br.com.liol.service.EmailService;
+import br.com.liol.utils.Seguranca;
 import br.com.liol.utils.ValidadorDocumento;
 
 import java.time.LocalDate;
@@ -37,8 +40,19 @@ public class FuncionarioBO {
     	validarCpfDuplicado(funcionario.getCpf());
     	validarEmailDuplicado(funcionario.getEmail());
     	
+    	String hash = Seguranca.gerarHash(funcionario.getSenhaHash().trim());
+    	funcionario.setSenhaHash(hash);
+    	
+    	if (!funcionario.getCargo().equals(Cargo.GERENTE)) {
+			
+	    	Funcionario supervisor = SessaoUsuario.getFuncionario();
+	    	funcionario.setSupervisorMatricula(supervisor.getMatriculaFunc());
+    	}
+    	
     	try {
 			FuncionarioDAO.inserir(funcionario);
+			
+			enviarEmailBoasVindas(funcionario.getEmail(), funcionario.getNomeCompleto());
 		} catch (PersistenciaException e) {
 			throw new NegocioException("Erro ao tentar salvar os dados do Funcionário.");
 		} 
@@ -58,7 +72,8 @@ public class FuncionarioBO {
 			throw new NegocioException("Funcionário não encontrado.");
 		}
 		
-		if (!funcionario.getCpf().equals(funcionarioEncontrado.getCpf())) {
+		String cpfLimpo = ValidadorDocumento.limparNumeros(funcionario.getCpf());
+		if (!cpfLimpo.equals(funcionarioEncontrado.getCpf())) {
 			throw new NegocioException("Não é permitido alterar o CPF de um Funcionário.");
 		}
 		
@@ -68,6 +83,10 @@ public class FuncionarioBO {
 		
 		if (!funcionario.getSenhaHash().equals(funcionarioEncontrado.getSenhaHash())) {
 			throw new NegocioException("Você não tem permissão para alterar a senha de um Funcionário.");
+		}
+		
+		if (!funcionario.getEmail().equals(funcionarioEncontrado.getEmail())) {
+			validarEmailDuplicado(funcionario.getEmail());
 		}
 		
 		if (funcionarioEncontrado.getCargo().equals(Cargo.GERENTE)) {
@@ -144,6 +163,17 @@ public class FuncionarioBO {
 		}
     }
     
+    public void inativar(Funcionario funcionario) throws NegocioException {
+    	
+    	List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE);
+    	ValidadorDocumento.validarPermissao(cargosPermitidos);
+    	
+    	Funcionario funcionarioEncontrado = buscarPorMatricula(funcionario.getMatriculaFunc());
+    	funcionarioEncontrado.setStatusFuncionario(StatusFuncionario.INATIVO);
+    	
+    	atualizar(funcionarioEncontrado);
+    }
+    
     private void validarDadosPessoa(Pessoa pessoa) throws NegocioException {
     	
     	validarIdade(pessoa.getIdade());
@@ -163,6 +193,10 @@ public class FuncionarioBO {
 		
 		if (!ValidadorDocumento.isTelefoneValido(pessoa.getTelefone())) {
 			throw new NegocioException("Telefone inválido.");
+		}
+		
+		if (pessoa.getSenhaHash().length() < 6) {
+			throw new NegocioException("A senha deve ter pelo menos 6 caracteres.");
 		}
     }
     
@@ -296,4 +330,16 @@ public class FuncionarioBO {
             }
         }
     }
+    
+    private void enviarEmailBoasVindas(String email, String nomeFuncionario) {
+    	new Thread(() -> {
+    		try {
+    			EmailService emailService = new EmailService();
+    			emailService.enviarEmailBoasVindas(email, nomeFuncionario);
+    		} catch (RuntimeException e) {
+    			System.err.println("Funcionário cadastrado, mas falhou ao enviar e-mail: " + e.getMessage());
+    		}
+    	}).start();
+    }
+
 }

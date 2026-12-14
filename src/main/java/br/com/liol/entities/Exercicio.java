@@ -1,13 +1,15 @@
 package br.com.liol.entities;
 
+import br.com.liol.entities.enums.AreaMuscular;
+
 public class Exercicio {
     private int idExercicio;
     private String nomeExercicio;
-    private String areaMuscular;
+    private AreaMuscular areaMuscular;
 
     public Exercicio() {}
 
-    public Exercicio(int idExercicio, String nomeExercicio, String areaMuscular) {
+    public Exercicio(int idExercicio, String nomeExercicio, AreaMuscular areaMuscular) {
         this.idExercicio = idExercicio;
         this.nomeExercicio = nomeExercicio;
         this.areaMuscular = areaMuscular;
@@ -19,8 +21,8 @@ public class Exercicio {
     public String getNomeExercicio() { return nomeExercicio; }
     public void setNomeExercicio(String nomeExercicio) { this.nomeExercicio = nomeExercicio; }
 
-    public String getAreaMuscular() { return areaMuscular; }
-    public void setAreaMuscular(String areaMuscular) { this.areaMuscular = areaMuscular; }
+    public AreaMuscular getAreaMuscular() { return areaMuscular; }
+    public void setAreaMuscular(AreaMuscular areaMuscular) { this.areaMuscular = areaMuscular; }
 
     @Override
     public String toString() {

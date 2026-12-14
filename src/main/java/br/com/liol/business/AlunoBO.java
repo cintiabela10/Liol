@@ -59,7 +59,8 @@ public class AlunoBO {
 			throw new NegocioException("Aluno não encontrado.");
 		}
 		
-		if (!aluno.getCpf().equals(alunoEncontrado.getCpf())) {
+		String cpfLimpo = ValidadorDocumento.limparNumeros(aluno.getCpf());
+		if (!cpfLimpo.equals(alunoEncontrado.getCpf())) {
 			throw new NegocioException("Não é permitido alterar o CPF de um aluno.");
 		}
 		
@@ -146,6 +147,17 @@ public class AlunoBO {
 			e.printStackTrace();
 			throw new NegocioException("Erro ao tentar buscar Aluno por Nome.");
 		}
+	}
+	
+	public void inativar(Aluno aluno) throws NegocioException {
+		
+		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE, Cargo.RECEPCIONISTA);
+		ValidadorDocumento.validarPermissao(cargosPermitidos);
+		
+		 Aluno alunoEncontrado = buscarPorMatricula(aluno.getMatriculaAluno());
+		 alunoEncontrado.setMatricula(StatusMatricula.CANCELADA);
+		 
+		 atualizar(alunoEncontrado);
 	}
 	
 	private void validarDadosPessoa(Pessoa pessoa) throws NegocioException {

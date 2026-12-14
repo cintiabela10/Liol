@@ -1,6 +1,7 @@
 package br.com.liol.data;
 
 import br.com.liol.entities.Exercicio;
+import br.com.liol.entities.enums.AreaMuscular;
 import br.com.liol.exceptions.PersistenciaException;
 
 import java.sql.Connection;
@@ -25,7 +26,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, exercicio.getNomeExercicio().trim());
-                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Corpo Inteiro");
+                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().toString() : AreaMuscular.CORPO_INTEIRO.toString());
                 ps.executeUpdate();
 
                 try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -51,7 +52,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, exercicio.getNomeExercicio().trim());
-                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Corpo Inteiro");
+                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().toString() : AreaMuscular.CORPO_INTEIRO.toString());
                 ps.setInt(3, exercicio.getIdExercicio());
 
                 if (ps.executeUpdate() == 0) {
@@ -132,8 +133,8 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         }
     }
 
-    public List<Exercicio> listarPorAreaMuscular(String areaMuscular) throws PersistenciaException {
-        if (areaMuscular == null || areaMuscular.isBlank()) {
+    public List<Exercicio> listarPorAreaMuscular(AreaMuscular areaMuscular) throws PersistenciaException {
+        if (areaMuscular == null) {
             return listarTodos();
         }
 
@@ -144,7 +145,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         try {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, areaMuscular.trim());
+                ps.setString(1, areaMuscular.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         lista.add(mapearExercicio(rs));
@@ -180,7 +181,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         return new Exercicio(
                 rs.getInt("id_exercicio"),
                 rs.getString("nome_exercicio"),
-                rs.getString("area_muscular")
+                AreaMuscular.fromDescricao(rs.getString("area_muscular"))
         );
     }
 }

@@ -10,21 +10,35 @@ import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
+import br.com.liol.business.SessaoUsuario;
+import br.com.liol.data.RegistroPontoDAO;
 import br.com.liol.entities.RegistroPonto;
+import br.com.liol.entities.enums.Cargo;
+import br.com.liol.exceptions.PersistenciaException;
 
 public class MeusPontosPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
+	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+
 	private TelaLogin telaLogin;
 	private JPanel painelListaPontos;
+	private JLabel lblTitulo;
+	private JButton btnRegistrarPonto;
 	private MenuBase menuBase;
 	private RegistroPonto registroPonto;
 
@@ -33,11 +47,11 @@ public class MeusPontosPanel extends JPanel {
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 
-		JLabel lblTitulo = new JLabel("Meus pontos");
+		lblTitulo = new JLabel("Meus pontos");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setForeground(new Color(255, 255, 255));
 		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblTitulo.setBounds(330, 30, 300, 35);
+		lblTitulo.setBounds(305, 30, 300, 35);
 		add(lblTitulo);
 
 		JButton btnVoltar = new JButton("←");
@@ -53,8 +67,29 @@ public class MeusPontosPanel extends JPanel {
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (menuBase != null) {
-					menuBase.mostrarPainel(new PontoPanel(menuBase));
+					if (ehGerente()) {
+						menuBase.mostrarPainel(new PontoPanel(menuBase));
+					} else {
+						menuBase.mostrarPainel(new HomePanel());
+					}
 				}
+			}
+		});
+
+		btnRegistrarPonto = new JButton("Registrar Ponto");
+		btnRegistrarPonto.setBorder(new LineBorder(new Color(124, 77, 255), 2));
+		btnRegistrarPonto.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnRegistrarPonto.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnRegistrarPonto.setForeground(Color.WHITE);
+		btnRegistrarPonto.setBackground(new Color(124, 77, 255));
+		btnRegistrarPonto.setFocusPainted(false);
+		btnRegistrarPonto.setBounds(700, 25, 180, 38);
+		btnRegistrarPonto.setVisible(false);
+		add(btnRegistrarPonto);
+
+		btnRegistrarPonto.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				registrarPontoHoje();
 			}
 		});
 
@@ -127,12 +162,186 @@ public class MeusPontosPanel extends JPanel {
 	public MeusPontosPanel(TelaLogin telaLogin) {
 		this();
 		this.telaLogin = telaLogin;
+		configurarVisibilidadeBotaoRegistro();
+		carregarPontos();
 	}
 
 	public MeusPontosPanel(MenuBase menuBase, RegistroPonto registroPonto) {
 		this();
 		this.menuBase = menuBase;
 		this.registroPonto = registroPonto;
+		configurarVisibilidadeBotaoRegistro();
+		carregarPontos();
+	}
+
+	private boolean ehGerente() {
+		return SessaoUsuario.estaLogado()
+				&& SessaoUsuario.getFuncionario() != null
+				&& SessaoUsuario.getFuncionario().getCargo() == Cargo.GERENTE;
+	}
+
+	private void configurarVisibilidadeBotaoRegistro() {
+		btnRegistrarPonto.setVisible(!ehGerente());
+	}
+
+	private void registrarPontoHoje() {
+		String matricula = resolverMatricula();
+		if (matricula == null || matricula.isBlank()) {
+			JOptionPane.showMessageDialog(this, "Nenhum funcionário logado para registrar ponto.",
+					"Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		LocalDate hoje = LocalDate.now();
+		LocalTime agora = LocalTime.now().withSecond(0).withNano(0);
+		RegistroPontoDAO dao = new RegistroPontoDAO();
+
+		try {
+			RegistroPonto pontoHoje = dao.buscarPorFuncionarioEData(matricula, hoje);
+			String tipoRegistrado;
+
+			if (pontoHoje == null) {
+				pontoHoje = new RegistroPonto();
+				pontoHoje.setMatriculaFunc(matricula);
+				pontoHoje.setDataRegistro(hoje);
+				pontoHoje.setHoraEntrada(agora);
+				dao.inserir(pontoHoje);
+				tipoRegistrado = "Entrada";
+			} else if (pontoHoje.getHoraEntrada() == null) {
+				pontoHoje.setHoraEntrada(agora);
+				dao.atualizar(pontoHoje);
+				tipoRegistrado = "Entrada";
+			} else if (pontoHoje.getHoraIntervalo() == null) {
+				pontoHoje.setHoraIntervalo(agora);
+				dao.atualizar(pontoHoje);
+				tipoRegistrado = "Intervalo";
+			} else if (pontoHoje.getHoraRetorno() == null) {
+				pontoHoje.setHoraRetorno(agora);
+				dao.atualizar(pontoHoje);
+				tipoRegistrado = "Retorno";
+			} else if (pontoHoje.getHoraSaida() == null) {
+				pontoHoje.setHoraSaida(agora);
+				dao.atualizar(pontoHoje);
+				tipoRegistrado = "Saída";
+			} else {
+				JOptionPane.showMessageDialog(this, "Todos os pontos de hoje já foram registrados!",
+						"Ponto Completo", JOptionPane.INFORMATION_MESSAGE);
+				return;
+			}
+
+			JOptionPane.showMessageDialog(this,
+					tipoRegistrado + " registrada às " + agora.format(FORMATO_HORA) + ".",
+					"Ponto Registrado", JOptionPane.INFORMATION_MESSAGE);
+			carregarPontos();
+
+		} catch (PersistenciaException e) {
+			JOptionPane.showMessageDialog(this, "Erro ao registrar ponto: " + e.getMessage(),
+					"Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void atualizarTextoBotaoRegistro(List<RegistroPonto> pontos) {
+		if (!btnRegistrarPonto.isVisible()) {
+			return;
+		}
+
+		LocalDate hoje = LocalDate.now();
+		RegistroPonto pontoHoje = null;
+		for (RegistroPonto p : pontos) {
+			if (hoje.equals(p.getDataRegistro())) {
+				pontoHoje = p;
+				break;
+			}
+		}
+
+		if (pontoHoje == null || pontoHoje.getHoraEntrada() == null) {
+			btnRegistrarPonto.setText("Registrar Entrada");
+			btnRegistrarPonto.setEnabled(true);
+		} else if (pontoHoje.getHoraIntervalo() == null) {
+			btnRegistrarPonto.setText("Registrar Intervalo");
+			btnRegistrarPonto.setEnabled(true);
+		} else if (pontoHoje.getHoraRetorno() == null) {
+			btnRegistrarPonto.setText("Registrar Retorno");
+			btnRegistrarPonto.setEnabled(true);
+		} else if (pontoHoje.getHoraSaida() == null) {
+			btnRegistrarPonto.setText("Registrar Saída");
+			btnRegistrarPonto.setEnabled(true);
+		} else {
+			btnRegistrarPonto.setText("Ponto Concluído");
+			btnRegistrarPonto.setEnabled(false);
+		}
+	}
+
+	private void carregarPontos() {
+		limparPontos();
+
+		String matricula = resolverMatricula();
+		if (matricula == null || matricula.isBlank()) {
+			exibirMensagemVazia("Nenhum funcionário selecionado.");
+			return;
+		}
+
+		if (ehGerente() && registroPonto != null) {
+			lblTitulo.setText("Pontos - " + matricula);
+		} else {
+			lblTitulo.setText("Meus pontos");
+		}
+
+		try {
+			RegistroPontoDAO dao = new RegistroPontoDAO();
+			List<RegistroPonto> pontos = dao.listarPorFuncionario(matricula);
+			atualizarTextoBotaoRegistro(pontos);
+
+			if (pontos.isEmpty()) {
+				exibirMensagemVazia("Nenhum registro de ponto encontrado para " + matricula + ".");
+				return;
+			}
+
+			for (int i = 0; i < pontos.size(); i++) {
+				RegistroPonto p = pontos.get(i);
+
+				String data = p.getDataRegistro() != null ? p.getDataRegistro().format(FORMATO_DATA) : "--/--/----";
+				String entrada = formatarHora(p.getHoraEntrada());
+				String intervalo = formatarHora(p.getHoraIntervalo());
+				String retorno = formatarHora(p.getHoraRetorno());
+				String saida = formatarHora(p.getHoraSaida());
+
+				boolean okEntrada = p.getHoraEntrada() != null;
+				boolean okIntervalo = p.getHoraIntervalo() != null;
+				boolean okRetorno = p.getHoraRetorno() != null;
+				boolean okSaida = p.getHoraSaida() != null;
+
+				adicionarLinhaPonto(i, data, entrada, okEntrada, intervalo, okIntervalo, retorno, okRetorno, saida, okSaida);
+			}
+		} catch (PersistenciaException e) {
+			JOptionPane.showMessageDialog(this, "Erro ao buscar pontos no banco de dados: " + e.getMessage(),
+					"Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private String resolverMatricula() {
+		if (ehGerente() && registroPonto != null && registroPonto.getMatriculaFunc() != null && !registroPonto.getMatriculaFunc().isBlank()) {
+			return registroPonto.getMatriculaFunc().trim();
+		}
+		if (SessaoUsuario.estaLogado() && SessaoUsuario.getFuncionario() != null) {
+			return SessaoUsuario.getFuncionario().getMatriculaFunc();
+		}
+		return null;
+	}
+
+	private String formatarHora(LocalTime hora) {
+		return hora != null ? hora.format(FORMATO_HORA) : "--:--";
+	}
+
+	private void exibirMensagemVazia(String mensagem) {
+		JLabel lblVazio = new JLabel(mensagem);
+		lblVazio.setHorizontalAlignment(SwingConstants.CENTER);
+		lblVazio.setForeground(Color.WHITE);
+		lblVazio.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		lblVazio.setBounds(0, 100, 710, 30);
+		painelListaPontos.add(lblVazio);
+		painelListaPontos.revalidate();
+		painelListaPontos.repaint();
 	}
 
 	public void limparPontos() {

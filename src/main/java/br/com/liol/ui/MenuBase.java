@@ -9,6 +9,8 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import br.com.liol.business.SessaoUsuario;
+import br.com.liol.entities.enums.Cargo;
 
 import br.com.liol.business.LoginBO;
 
@@ -124,7 +126,12 @@ public class MenuBase extends JFrame {
 		panelMenu.add(btnPonto);
 		btnPonto.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				mostrarPainel(new PontoPanel(MenuBase.this));
+				if (SessaoUsuario.estaLogado() && SessaoUsuario.getFuncionario() != null
+						&& SessaoUsuario.getFuncionario().getCargo() == Cargo.GERENTE) {
+					mostrarPainel(new PontoPanel(MenuBase.this));
+				} else {
+					mostrarPainelTelaCheia(new MeusPontosPanel(MenuBase.this, null));
+				}
 			}
 		});
 

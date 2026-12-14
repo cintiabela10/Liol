@@ -95,14 +95,6 @@ ALTER TABLE setores
   FOREIGN KEY (fk_matricula_func) REFERENCES funcionarios(matricula_func)
     ON DELETE SET NULL ON UPDATE CASCADE;
 
-CREATE TABLE plano_saude (
-  id_plano_saude          INT           PRIMARY KEY AUTO_INCREMENT,
-  valor_total_dependentes DECIMAL(10,2),
-  fk_dependente_d_cpf     CHAR(11)      NOT NULL,
-  FOREIGN KEY (fk_dependente_d_cpf) REFERENCES dependentes(d_cpf)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) AUTO_INCREMENT = 1;
-
 CREATE TABLE instrutores (
   cref              INT           PRIMARY KEY,
   salario_instrutor DECIMAL(10,2) NOT NULL DEFAULT 2000.00,

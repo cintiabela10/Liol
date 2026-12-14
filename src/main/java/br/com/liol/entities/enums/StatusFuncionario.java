@@ -4,7 +4,8 @@ public enum StatusFuncionario {
 	
 	ATIVO("Ativo"),
 	FERIAS("Ferias"),
-	LICENCA("Licenca");
+	LICENCA("Licenca"),
+	INATIVO("Inativo");
 	
 	private final String descricao;
 	

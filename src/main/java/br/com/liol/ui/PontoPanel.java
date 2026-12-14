@@ -31,7 +31,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
 import br.com.liol.entities.RegistroPonto;
-import br.com.liol.mock.MockupRegistroPontos;
+import javax.swing.JOptionPane;
+import br.com.liol.data.RegistroPontoDAO;
+import br.com.liol.exceptions.PersistenciaException;
 import br.com.liol.utils.ColunaTabela;
 import br.com.liol.utils.Paginacao;
 import br.com.liol.utils.Pesquisador;
@@ -72,8 +74,8 @@ public class PontoPanel extends JPanel {
 		add(lblPesquisar);
 
 		txtBuscar = new JTextField();
-		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255)));
-		txtBuscar.setCaretColor(new Color(192, 192, 192));
+		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		txtBuscar.setCaretColor(Color.WHITE);
 		txtBuscar.setToolTipText("Pesquisar por matrícula");
 		txtBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtBuscar.setForeground(new Color(255, 255, 255));
@@ -102,7 +104,7 @@ public class PontoPanel extends JPanel {
 		JLabel lblOrdenar = new JLabel("Ordenar data:");
 		lblOrdenar.setForeground(new Color(124, 77, 255));
 		lblOrdenar.setFont(new Font("Tahoma", Font.ITALIC, 14));
-		lblOrdenar.setBounds(340, 71, 104, 30);
+		lblOrdenar.setBounds(475, 71, 104, 30);
 		add(lblOrdenar);
 
 		btnOrdenar = new JButton("Crescente");
@@ -110,7 +112,7 @@ public class PontoPanel extends JPanel {
 		btnOrdenar.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnOrdenar.setBackground(new Color(124, 77, 255));
 		btnOrdenar.setForeground(new Color(0, 0, 0));
-		btnOrdenar.setBounds(433, 75, 102, 22);
+		btnOrdenar.setBounds(568, 75, 102, 22);
 		add(btnOrdenar);
 
 		btnOrdenar.addActionListener(new ActionListener() {
@@ -129,16 +131,6 @@ public class PontoPanel extends JPanel {
 				atualizarTabela();
 			}
 		});
-
-		JButton btnRegistrarPonto = new JButton("Registrar Ponto");
-		btnRegistrarPonto.setBorder(new EmptyBorder(0, 0, 0, 0));
-		btnRegistrarPonto.setForeground(new Color(0, 0, 0));
-		btnRegistrarPonto.setBackground(new Color(124, 77, 255));
-		btnRegistrarPonto.setFont(new Font("Tahoma", Font.BOLD, 14));
-		btnRegistrarPonto.setBounds(545, 76, 125, 21);
-		add(btnRegistrarPonto);
-
-		btnRegistrarPonto.addActionListener(e -> menuBase.mostrarPainel(new MeusPontosPanel(menuBase, null)));
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.getViewport().setBackground(new Color(0, 0, 0));
@@ -183,12 +175,19 @@ public class PontoPanel extends JPanel {
 				int linha = tableRegistroPontos.getSelectedRow();
 				if (linha >= 0) {
 					RegistroPonto registroPonto = model.getObjeto(linha);
-					menuBase.mostrarPainel(new MeusPontosPanel(menuBase, registroPonto));
+					menuBase.mostrarPainelTelaCheia(new MeusPontosPanel(menuBase, registroPonto));
 				}
 			}
 		});
 
-		registroPontos = MockupRegistroPontos.listar();
+		try {
+			registroPontos = new RegistroPontoDAO().listarTodos();
+		} catch (PersistenciaException e) {
+			registroPontos = new ArrayList<>();
+			JOptionPane.showMessageDialog(this, "Erro ao carregar registros de ponto: " + e.getMessage(),
+					"Erro", JOptionPane.ERROR_MESSAGE);
+		}
+
 		registroPontosFiltrados = new ArrayList<>(registroPontos);
 		ordenarPorDataAtual();
 		ordemCrescente = false;

@@ -76,7 +76,7 @@ public class MenuAlunosPanel extends JPanel {
 		JLabel lblMenuAlunos = new JLabel("Menu Alunos");
 		lblMenuAlunos.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblMenuAlunos.setForeground(new Color(255, 255, 255));
-		lblMenuAlunos.setBounds(288, 43, 104, 20);
+		lblMenuAlunos.setBounds(288, 37, 104, 20);
 		add(lblMenuAlunos);
 
 		JLabel lblPesquisar = new JLabel("Pesquisar:");
@@ -86,8 +86,8 @@ public class MenuAlunosPanel extends JPanel {
 		add(lblPesquisar);
 
 		txtBuscar = new JTextField();
-		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255)));
-		txtBuscar.setCaretColor(new Color(192, 192, 192));
+		txtBuscar.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		txtBuscar.setCaretColor(Color.WHITE);
 		txtBuscar.setToolTipText("Pesquisar Aluno (Nome ou CPF)");
 		txtBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtBuscar.setForeground(new Color(255, 255, 255));
@@ -236,7 +236,7 @@ public class MenuAlunosPanel extends JPanel {
 		btnCadastrar.setBounds(577, 78, 93, 21);
 		add(btnCadastrar);
 
-		btnCadastrar.addActionListener(e -> menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, null)));
+		btnCadastrar.addActionListener(e -> menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, null)));
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.getViewport().setBackground(new Color(0, 0, 0));
@@ -250,6 +250,7 @@ public class MenuAlunosPanel extends JPanel {
 		scrollPane.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 
 		tableAlunos = new JTable();
+		tableAlunos.setToolTipText("Clique no nome do aluno para ver seu perfil.");
 		tableAlunos.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		tableAlunos.setGridColor(new Color(124, 77, 255));
 		tableAlunos.setSelectionBackground(new Color(124, 77, 255));
@@ -281,7 +282,7 @@ public class MenuAlunosPanel extends JPanel {
 				int linha = tableAlunos.getSelectedRow();
 				if (linha >= 0) {
 					Aluno aluno = model.getObjeto(linha);
-					menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
+					menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, aluno));
 				}
 			}
 		});
