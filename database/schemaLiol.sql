@@ -77,7 +77,7 @@ CREATE TABLE funcionarios (
   matricula_func        VARCHAR(10)                         PRIMARY KEY,
   cargo                 ENUM('Instrutor','Recepcionista','Gerente') NOT NULL,
   data_admissao         DATE                                NOT NULL,
-  status_matricula_func ENUM('Ativo','Ferias','Licenca')    NOT NULL DEFAULT 'Ativo',
+  status_matricula_func ENUM('Ativo','Ferias','Licenca','Inativo')    NOT NULL DEFAULT 'Ativo',
   salario               DECIMAL(10,2)                       NOT NULL DEFAULT 1542.00,
   fk_id_setor           INT                                 NOT NULL DEFAULT 1,
   supervisor_matricula  VARCHAR(10),

@@ -358,6 +358,24 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
             throw new PersistenciaException("Erro ao atualizar senha: " + e.getMessage(), e);
         }
     }
+    
+    public void atualizarStatus(String matriculaFunc, StatusFuncionario status) throws PersistenciaException {
+        String sql = "UPDATE funcionarios " + "SET status_matricula_func = ? " + "WHERE matricula_func = ?";
+        
+        try {
+            Connection conn = ConexaoMySQL.getConexao();
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, status.toString());
+                ps.setString(2, matriculaFunc);
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("Funcionário não encontrado.");
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Erro ao atualizar status do funcionário: "+ e.getMessage(), e);
+        }
+    }
 
     @Override
     public List<Funcionario> listarTodos() throws PersistenciaException {

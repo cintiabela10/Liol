@@ -149,7 +149,7 @@ public class AlunoBO {
 		}
 	}
 	
-	public void inativar(Aluno aluno) throws NegocioException {
+	public void terminar(Aluno aluno) throws NegocioException {
 		
 		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE, Cargo.RECEPCIONISTA);
 		ValidadorDocumento.validarPermissao(cargosPermitidos);

@@ -29,6 +29,7 @@ import br.com.liol.business.TreinoBO;
 import br.com.liol.entities.Aluno;
 import br.com.liol.entities.ItemTreino;
 import br.com.liol.entities.Treino;
+import br.com.liol.entities.enums.StatusMatricula;
 import br.com.liol.exceptions.NegocioException;
 
 public class TreinoAlunoPanel extends JPanel {
@@ -38,6 +39,7 @@ public class TreinoAlunoPanel extends JPanel {
 	private JTextField textFieldObjetivo;
 	private JTextField textFieldTreino;
 	private JTable table;
+	private JLabel lblAlunoTerminado;
 	private List<Treino> treinos = new ArrayList<>();
 	private MenuBase menuBase;
 	private Aluno aluno;
@@ -74,6 +76,14 @@ public class TreinoAlunoPanel extends JPanel {
 		lblTreinoDoAluno.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblTreinoDoAluno.setBounds(399, 43, 161, 20);
 		add(lblTreinoDoAluno);
+		
+		lblAlunoTerminado = new JLabel("Este aluno foi terminado. Não é possível editá-lo.");
+		lblAlunoTerminado.setHorizontalAlignment(SwingConstants.CENTER);
+		lblAlunoTerminado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblAlunoTerminado.setForeground(new Color(255, 255, 255));
+		lblAlunoTerminado.setBounds(329, 65, 302, 25);
+		lblAlunoTerminado.setVisible(false);
+		add(lblAlunoTerminado);
 
 		JPanel panel = new JPanel();
 		panel.setBorder(new LineBorder(new Color(124, 77, 255), 2));
@@ -220,6 +230,12 @@ public class TreinoAlunoPanel extends JPanel {
 		carregarTreinos();
 		atualizarBotoes();
 		exibirTreino(0);
+		
+		if (aluno.getMatricula() == StatusMatricula.CANCELADA) {
+			lblAlunoTerminado.setVisible(true);
+			btnEditar.setEnabled(false);
+			btnImprimir.setEnabled(false);
+		}
 	}
 
 	private void atualizarBotoes() {

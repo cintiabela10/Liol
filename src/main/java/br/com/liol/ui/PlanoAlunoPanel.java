@@ -50,6 +50,7 @@ public class PlanoAlunoPanel extends JPanel {
 	private JButton btnRenovar;
 	private JButton btnCancelar;
 	private JPanel painelListaPagamentos;
+	private JLabel lblAlunoTerminado;
 	private LocalDate dataVencimento;
 	private int proximaPosY = 15;
 
@@ -82,6 +83,14 @@ public class PlanoAlunoPanel extends JPanel {
 		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblTitulo.setBounds(399, 43, 161, 20);
 		add(lblTitulo);
+		
+		lblAlunoTerminado = new JLabel("Este aluno foi terminado. Não é possível editá-lo.");
+		lblAlunoTerminado.setHorizontalAlignment(SwingConstants.CENTER);
+		lblAlunoTerminado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblAlunoTerminado.setForeground(new Color(255, 255, 255));
+		lblAlunoTerminado.setBounds(329, 65, 302, 25);
+		lblAlunoTerminado.setVisible(false);
+		add(lblAlunoTerminado);
 
 		JLabel lblTipoPlano = new JLabel("Tipo do plano");
 		lblTipoPlano.setForeground(Color.WHITE);
@@ -475,6 +484,7 @@ public class PlanoAlunoPanel extends JPanel {
 		}
 
 		if (aluno.getMatricula() == StatusMatricula.CANCELADA) {
+			lblAlunoTerminado.setVisible(true);
 			lblVencimento.setText("Status: Cancelado");
 			lblVencimento.setBackground(new Color(180, 50, 50));
 			btnEditar.setEnabled(false);

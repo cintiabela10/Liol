@@ -20,12 +20,15 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 import javax.swing.JPasswordField;
 
+import br.com.liol.business.AlunoBO;
 import br.com.liol.business.FuncionarioBO;
+import br.com.liol.business.SessaoUsuario;
 import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.Gerente;
 import br.com.liol.entities.Instrutor;
 import br.com.liol.entities.Recepcionista;
 import br.com.liol.entities.enums.StatusFuncionario;
+import br.com.liol.entities.enums.StatusMatricula;
 import br.com.liol.exceptions.NegocioException;
 
 public class PerfilFuncionarioPanel extends JPanel {
@@ -65,7 +68,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 
 	private JButton btnSalvar;
 	private JButton btnEditar;
-	private JButton btnExcluir;
+	private JButton btnTerminar;
 	
 	private boolean modoCadastro;
 	private JLabel lblSalarioPreset;
@@ -113,6 +116,14 @@ public class PerfilFuncionarioPanel extends JPanel {
 				menuBase.mostrarPainel(new MenuFuncionariosPanel(menuBase));
 			}
 		});
+		
+		JLabel lblFuncionarioTerminado = new JLabel("Este funcionário foi terminado. Não é possível editá-lo.");
+		lblFuncionarioTerminado.setHorizontalAlignment(SwingConstants.CENTER);
+		lblFuncionarioTerminado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblFuncionarioTerminado.setForeground(new Color(255, 255, 255));
+		lblFuncionarioTerminado.setBounds(312, 65, 336, 25);
+		lblFuncionarioTerminado.setVisible(false);
+		add(lblFuncionarioTerminado);
 		
 		JPanel panel = new JPanel();
 		panel.setBackground(new Color(0, 0, 0));
@@ -389,7 +400,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 		JLabel lblCargo = new JLabel("CARGO");
 		lblCargo.setForeground(Color.WHITE);
 		lblCargo.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblCargo.setBounds(713, 226, 96, 18);
+		lblCargo.setBounds(713, 241, 96, 18);
 		add(lblCargo);
 
 		rdbtnRecepcionista = new JRadioButton("Recepcionista");
@@ -398,7 +409,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnRecepcionista.setForeground(Color.WHITE);
 		rdbtnRecepcionista.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnRecepcionista.setBackground(Color.BLACK);
-		rdbtnRecepcionista.setBounds(713, 255, 156, 20);
+		rdbtnRecepcionista.setBounds(713, 266, 156, 20);
 		add(rdbtnRecepcionista);
 
 		rdbtnRecepcionista.addActionListener(e -> {
@@ -419,7 +430,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnInstrutor.setForeground(Color.WHITE);
 		rdbtnInstrutor.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnInstrutor.setBackground(Color.BLACK);
-		rdbtnInstrutor.setBounds(713, 277, 91, 20);
+		rdbtnInstrutor.setBounds(713, 288, 91, 20);
 		add(rdbtnInstrutor);
 
 		rdbtnInstrutor.addActionListener(e -> {
@@ -445,14 +456,14 @@ public class PerfilFuncionarioPanel extends JPanel {
 		textFieldCref.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldCref.setForeground(new Color(255, 255, 255));
 		textFieldCref.setColumns(10);
-		textFieldCref.setBounds(805, 281, 64, 18);
+		textFieldCref.setBounds(803, 292, 64, 18);
 		add(textFieldCref);
 
 		lblCREF = new JLabel("CREF");
 		lblCREF.setVisible(false);
 		lblCREF.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblCREF.setForeground(new Color(255, 255, 255));
-		lblCREF.setBounds(873, 283, 44, 12);
+		lblCREF.setBounds(870, 294, 44, 12);
 		add(lblCREF);
 
 		rdbtnGerente = new JRadioButton("Gerente");
@@ -461,7 +472,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnGerente.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnGerente.setBackground(Color.BLACK);
 		rdbtnGerente.setForeground(Color.WHITE);
-		rdbtnGerente.setBounds(713, 299, 91, 20);
+		rdbtnGerente.setBounds(713, 310, 91, 20);
 		add(rdbtnGerente);
 
 		rdbtnGerente.addActionListener(e -> {
@@ -487,21 +498,21 @@ public class PerfilFuncionarioPanel extends JPanel {
 		textFieldCra.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldCra.setForeground(new Color(255, 255, 255));
 		textFieldCra.setColumns(10);
-		textFieldCra.setBounds(805, 303, 64, 18);
+		textFieldCra.setBounds(803, 314, 64, 18);
 		add(textFieldCra);
 
 		lblCRA = new JLabel("CRA");
 		lblCRA.setVisible(false);
 		lblCRA.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblCRA.setForeground(Color.WHITE);
-		lblCRA.setBounds(873, 305, 44, 12);
+		lblCRA.setBounds(870, 316, 44, 12);
 		add(lblCRA);
 
 		btnEditar = new JButton("Editar");
 		btnEditar.setEnabled(true);
 		btnEditar.setForeground(new Color(124, 77, 255));
 		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnEditar.setBounds(132, 422, 91, 21);
+		btnEditar.setBounds(277, 422, 91, 21);
 		add(btnEditar);
 
 		btnEditar.addActionListener(new ActionListener() {
@@ -510,23 +521,49 @@ public class PerfilFuncionarioPanel extends JPanel {
 			}
 		});
 		
-		btnExcluir = new JButton("Excluir");
-		btnExcluir.setForeground(new Color(124, 77, 255));
-		btnExcluir.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnExcluir.setBounds(446, 422, 91, 21);
-		add(btnExcluir);
+		btnTerminar = new JButton("Terminar");
+		btnTerminar.setForeground(new Color(124, 77, 255));
+		btnTerminar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnTerminar.setBounds(591, 422, 91, 21);
+		add(btnTerminar);
+		
+		Funcionario funcionarioLogado = SessaoUsuario.getFuncionario();
+		
+		if (funcionarioLogado.getMatriculaFunc().equals(funcionario.getMatriculaFunc())) {
+		    btnTerminar.setEnabled(false);
+		}
+		
+		btnTerminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int opcao = JOptionPane.showConfirmDialog(PerfilFuncionarioPanel.this, 
+						"Tem certeza que deseja terminar este funcionário?\nEle será desligado da academia e seu status será marcado como TERMINADO.",
+						"Confirmar término",
+						JOptionPane.YES_NO_OPTION);
+
+				if (opcao == JOptionPane.YES_OPTION) {
+					try {
+						new FuncionarioBO().terminar(funcionario);
+						JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"Funcionário terminado.");
+						menuBase.mostrarPainel(new MenuFuncionariosPanel(menuBase));
+
+					} catch (NegocioException ex) {
+						JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+					}
+				}
+			}
+		});
 
 		btnSalvar = new JButton("Salvar");
 		btnSalvar.setEnabled(false);
 		btnSalvar.setForeground(new Color(124, 77, 255));
 		btnSalvar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnSalvar.setBounds(289, 422, 91, 21);
+		btnSalvar.setBounds(434, 422, 91, 21);
 		add(btnSalvar);
 		
 		if (!eGerente()) {
 			btnEditar.setVisible(false);
 			btnSalvar.setVisible(false);
-			btnExcluir.setVisible(false);
+			btnTerminar.setVisible(false);
 		}
 
 		btnSalvar.addActionListener(new ActionListener() {
@@ -677,6 +714,14 @@ public class PerfilFuncionarioPanel extends JPanel {
 		lblStatus.setForeground(new Color(255, 255, 255));
 		lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
+		JRadioButton rdbtnTerminado = new JRadioButton("Terminado");
+		rdbtnTerminado.setForeground(Color.WHITE);
+		rdbtnTerminado.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		rdbtnTerminado.setEnabled(false);
+		rdbtnTerminado.setBackground(Color.BLACK);
+		rdbtnTerminado.setBounds(713, 201, 156, 20);
+		add(rdbtnTerminado);
+		
 		if (!modoCadastro && funcionario != null) {
 			textFieldNome.setText(funcionario.getNomeCompleto());
 			textFieldCPF.setText(funcionario.getCpf());
@@ -710,6 +755,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 			    rdbtnFem.setSelected(true);
 			}
 			
+			
 			if (funcionario.getStatusFuncionario() != null) {
 				switch (funcionario.getStatusFuncionario()) {
 				case ATIVO:
@@ -721,6 +767,16 @@ public class PerfilFuncionarioPanel extends JPanel {
 				case FERIAS:
 					rdbtnFerias.setSelected(true);
 					break;
+				case INATIVO:
+					rdbtnTerminado.setSelected(true);
+					break;
+				}
+				
+				if (funcionario.getStatusFuncionario() == StatusFuncionario.INATIVO) {
+					lblFuncionarioTerminado.setVisible(true);
+					alternarModoEdicao(false);
+					btnEditar.setEnabled(false);
+					btnTerminar.setEnabled(false);
 				}
 			}
 

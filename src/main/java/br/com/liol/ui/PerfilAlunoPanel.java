@@ -90,6 +90,14 @@ public class PerfilAlunoPanel extends JPanel {
 		setForeground(new Color(128, 128, 192));
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
+		
+		JLabel lblAlunoTerminado = new JLabel("Este aluno foi terminado. Não é possível editá-lo.");
+		lblAlunoTerminado.setHorizontalAlignment(SwingConstants.CENTER);
+		lblAlunoTerminado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblAlunoTerminado.setForeground(new Color(255, 255, 255));
+		lblAlunoTerminado.setBounds(329, 65, 302, 25);
+		lblAlunoTerminado.setVisible(false);
+		add(lblAlunoTerminado);
 
 		lblTitulo = new JLabel("Perfil do Aluno");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -144,10 +152,12 @@ public class PerfilAlunoPanel extends JPanel {
 		grupoMatricula.add(rdbtnCancelada);
 		rdbtnCancelada.setEnabled(false);
 		rdbtnCancelada.setFocusable(false);
+		
 		rdbtnCancelada.setForeground(new Color(255, 255, 255));
 		rdbtnCancelada.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnCancelada.setBackground(Color.BLACK);
 		rdbtnCancelada.setBounds(713, 179, 156, 20);
+		
 		add(rdbtnCancelada);
 
 		JLabel lblObjetivo = new JLabel("OBJETIVO");
@@ -352,11 +362,32 @@ public class PerfilAlunoPanel extends JPanel {
 			}
 		});
 
-		JButton btnExcluir = new JButton("Excluir");
-		btnExcluir.setForeground(new Color(124, 77, 255));
-		btnExcluir.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnExcluir.setBounds(694, 439, 91, 21);
-		add(btnExcluir);
+		JButton btnTerminar = new JButton("Terminar");
+		btnTerminar.setForeground(new Color(124, 77, 255));
+		btnTerminar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnTerminar.setBounds(694, 439, 91, 21);
+		add(btnTerminar);
+		
+		btnTerminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int opcao = JOptionPane.showConfirmDialog(PerfilAlunoPanel.this, 
+						"Tem certeza que deseja terminar este aluno?\nEle será desligado da academia e sua matrícula será marcada como CANCELADA.",
+						"Confirmar término",
+						JOptionPane.YES_NO_OPTION);
+
+				if (opcao == JOptionPane.YES_OPTION) {
+					try {
+						new AlunoBO().terminar(aluno);
+						JOptionPane.showMessageDialog(PerfilAlunoPanel.this,"Aluno terminado.");
+						menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
+
+					} catch (NegocioException ex) {
+						JOptionPane.showMessageDialog(PerfilAlunoPanel.this,ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+					}
+				}
+			}
+		});
+		
 		
 		comboBoxPlano = new JComboBox<>();
 		comboBoxPlano.setFont(new Font("Tahoma", Font.BOLD, 14));
@@ -603,7 +634,7 @@ public class PerfilAlunoPanel extends JPanel {
 		if (!eGerenteOuRecepcionista()) {
 			btnEditar.setVisible(false);
 			btnSalvar.setVisible(false);
-			btnExcluir.setVisible(false);
+			btnTerminar.setVisible(false);
 		}
 
 		if (!modoCadastro && aluno != null) {
@@ -649,6 +680,13 @@ public class PerfilAlunoPanel extends JPanel {
 					rdbtnCancelada.setSelected(true);
 					break;
 				}
+				
+				if (aluno.getMatricula() == StatusMatricula.CANCELADA) {
+					alternarModoEdicao(false);
+					btnEditar.setEnabled(false);
+					btnTerminar.setEnabled(false);
+					lblAlunoTerminado.setVisible(true);
+				}
 			}
 
 			if (aluno.getObjetivo() != null) {
@@ -670,6 +708,7 @@ public class PerfilAlunoPanel extends JPanel {
 		if (modoCadastro) {
 		    alternarModoEdicao(true);
 		    btnEditar.setEnabled(false);
+		    rdbtnCancelada.setEnabled(false);
 		}
 		
 		configurarModoTela();
@@ -710,7 +749,6 @@ public class PerfilAlunoPanel extends JPanel {
 
 		rdbtnAtiva.setEnabled(liberar);
 		rdbtnExpirada.setEnabled(liberar);
-		rdbtnCancelada.setEnabled(liberar);
 
 		rdbtnHipertrofia.setEnabled(liberar);
 		rdbtnEmagrecimento.setEnabled(liberar);

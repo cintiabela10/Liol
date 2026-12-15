@@ -163,15 +163,22 @@ public class FuncionarioBO {
 		}
     }
     
-    public void inativar(Funcionario funcionario) throws NegocioException {
+    public void terminar(Funcionario funcionario) throws NegocioException {
     	
-    	List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE);
-    	ValidadorDocumento.validarPermissao(cargosPermitidos);
-    	
-    	Funcionario funcionarioEncontrado = buscarPorMatricula(funcionario.getMatriculaFunc());
-    	funcionarioEncontrado.setStatusFuncionario(StatusFuncionario.INATIVO);
-    	
-    	atualizar(funcionarioEncontrado);
+        List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE);
+        ValidadorDocumento.validarPermissao(cargosPermitidos);
+  
+        Funcionario funcionarioLogado = SessaoUsuario.getFuncionario();
+        if (funcionarioLogado.getMatriculaFunc().equals(funcionario.getMatriculaFunc())) {
+            throw new NegocioException(
+                "Você não pode terminar o seu próprio usuário.");
+        }
+        try {
+            FuncionarioDAO.atualizarStatus(funcionario.getMatriculaFunc(),StatusFuncionario.INATIVO);
+
+        } catch (PersistenciaException e) {
+            throw new NegocioException("Erro ao terminar funcionário.");
+        }
     }
     
     private void validarDadosPessoa(Pessoa pessoa) throws NegocioException {
