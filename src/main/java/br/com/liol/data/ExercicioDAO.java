@@ -19,6 +19,12 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         if (exercicio == null || exercicio.getNomeExercicio() == null || exercicio.getNomeExercicio().isBlank()) {
             throw new PersistenciaException("O nome do exercício é obrigatório.");
         }
+        
+        Exercicio existente = buscarPorNomeExato(exercicio.getNomeExercicio());
+
+        if (existente != null) {
+            throw new PersistenciaException("Já existe um exercício com este nome.");
+        }
 
         String sql = "INSERT INTO exercicio (nome_exercicio, area_muscular) VALUES (?, ?)";
 
@@ -44,6 +50,11 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
     public void atualizar(Exercicio exercicio) throws PersistenciaException {
         if (exercicio == null) {
             throw new PersistenciaException("O exercício não pode ser nulo.");
+        }
+        
+        Exercicio existente = buscarPorNomeExato(exercicio.getNomeExercicio());
+        if (existente != null &&existente.getIdExercicio() != exercicio.getIdExercicio()) {
+            throw new PersistenciaException("Já existe um exercício com este nome.");
         }
 
         String sql = "UPDATE exercicio SET nome_exercicio = ?, area_muscular = ? WHERE id_exercicio = ?";

@@ -11,9 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
+import javax.swing.JDialog;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -64,8 +66,7 @@ public class TreinosPanel extends JPanel {
 	private JCheckBox checkBoxSuperiorP;
 	private JCheckBox checkBoxInferior;
 	private JCheckBox checkBoxCorpoInteiro;
-	
-	private JPanel panelEditar;
+
 	private JTextField txtNomeExercicio;
 	private JComboBox<AreaMuscular> comboBoxAreaMuscular;
 	private Exercicio exercicioSelecionado;
@@ -75,21 +76,31 @@ public class TreinosPanel extends JPanel {
 		setLayout(null);
 		setBounds(10, 10, 680, 483);
 		
-		panelEditar = new JPanel();
-		panelEditar.setForeground(new Color(255, 255, 255));
-		panelEditar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
-		panelEditar.setBackground(new Color(0, 0, 0));
-		panelEditar.setBounds(190, 184, 300, 117);
-		add(panelEditar);
-		panelEditar.setLayout(null);
-		panelEditar.setVisible(false);
+		JDialog dialogEditar = new JDialog();
+		dialogEditar.setModal(true);
+		dialogEditar.setTitle("Editar Exercício");
+		dialogEditar.setBounds(288, 250, 313, 170);
+		dialogEditar.setResizable(false);
+		dialogEditar.setForeground(new Color(0, 0, 0));
+		dialogEditar.setBackground(new Color(0, 0, 0));
+		dialogEditar.getContentPane().setLayout(null);
+		dialogEditar.setVisible(false);
+		
+		ImageIcon logo = new ImageIcon(getClass().getResource("/assets/liol_logo.jpg"));
+		dialogEditar.setIconImage(logo.getImage());
+		
+		
+		JPanel painelDialog = new JPanel();
+		painelDialog.setBackground(Color.BLACK);
+		painelDialog.setLayout(null);
+		dialogEditar.setContentPane(painelDialog);
 		
 		JLabel lblEditarExercicio = new JLabel("Exercício:");
 		lblEditarExercicio.setBounds(49, 35, 59, 17);
 		lblEditarExercicio.setFont(new Font("Tahoma", Font.ITALIC, 14));
 		lblEditarExercicio.setForeground(new Color(124, 77, 255));
-		panelEditar.add(lblEditarExercicio);
-		
+		painelDialog.add(lblEditarExercicio);
+
 		txtNomeExercicio = new JTextField();
 		txtNomeExercicio.setBorder(new LineBorder(new Color(122, 77, 255), 2));
 		txtNomeExercicio.setCaretColor(Color.WHITE);
@@ -97,20 +108,22 @@ public class TreinosPanel extends JPanel {
 		txtNomeExercicio.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtNomeExercicio.setForeground(new Color(255, 255, 255));
 		txtNomeExercicio.setBackground(new Color(0, 0, 0));
-		panelEditar.add(txtNomeExercicio);
+		painelDialog.add(txtNomeExercicio);
 		txtNomeExercicio.setColumns(10);
 		
 		JLabel lblAreaMuscular = new JLabel("Área Muscular:");
 		lblAreaMuscular.setBounds(10, 60, 98, 17);
 		lblAreaMuscular.setForeground(new Color(124, 77, 255));
 		lblAreaMuscular.setFont(new Font("Tahoma", Font.ITALIC, 14));
-		panelEditar.add(lblAreaMuscular);
+		painelDialog.add(lblAreaMuscular);
 		
 		comboBoxAreaMuscular = new JComboBox<>(AreaMuscular.values());
 		comboBoxAreaMuscular.setForeground(new Color(255, 255, 255));
 		comboBoxAreaMuscular.setBackground(new Color(0, 0, 0));
 		comboBoxAreaMuscular.setBounds(118, 60, 172, 20);
-		panelEditar.add(comboBoxAreaMuscular);
+		comboBoxAreaMuscular.setBorder(new LineBorder(new Color(124, 77, 255), 2));
+		comboBoxAreaMuscular.setFocusable(false);
+		painelDialog.add(comboBoxAreaMuscular);
 		
 		JButton btnSalvar = new JButton("Salvar");
 		btnSalvar.addActionListener(new ActionListener() {
@@ -131,7 +144,10 @@ public class TreinosPanel extends JPanel {
 			        	JOptionPane.showMessageDialog(TreinosPanel.this, "Exercício atualizado com sucesso!");
 			        }
 			        atualizarLista();
-			        panelEditar.setVisible(false);
+			        dialogEditar.setVisible(false);
+			        exercicioSelecionado = null;
+			        txtNomeExercicio.setText("");
+			        comboBoxAreaMuscular.setSelectedIndex(0);
 			        			        
 			    } catch (Exception ex) {
 			        JOptionPane.showMessageDialog(TreinosPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
@@ -142,19 +158,19 @@ public class TreinosPanel extends JPanel {
 		btnSalvar.setBackground(new Color(124, 77, 255));
 		btnSalvar.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		btnSalvar.setBounds(44, 87, 84, 20);
-		panelEditar.add(btnSalvar);
+		painelDialog.add(btnSalvar);
 		
 		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				panelEditar.setVisible(false);
+				dialogEditar.setVisible(false);
 			}
 		});
 		btnCancelar.setForeground(Color.WHITE);
 		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		btnCancelar.setBackground(new Color(124, 77, 255));
 		btnCancelar.setBounds(172, 87, 84, 20);
-		panelEditar.add(btnCancelar);
+		painelDialog.add(btnCancelar);
 		
 		JLabel lblTituloEditar = new JLabel("Editar Exercício");
 		lblTituloEditar.setFont(new Font("Tahoma", Font.BOLD, 14));
@@ -163,9 +179,10 @@ public class TreinosPanel extends JPanel {
 		lblTituloEditar.setForeground(new Color(255, 255, 255));
 		lblTituloEditar.setBackground(new Color(124, 77, 255));
 		lblTituloEditar.setBounds(0, 0, 300, 25);
-		panelEditar.add(lblTituloEditar);
+		painelDialog.add(lblTituloEditar);
 
 		JLabel lblMenuExercicios = new JLabel("Treinos");
+		lblMenuExercicios.setHorizontalAlignment(SwingConstants.CENTER);
 		lblMenuExercicios.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblMenuExercicios.setForeground(new Color(255, 255, 255));
 		lblMenuExercicios.setBounds(288, 43, 104, 20);
@@ -308,10 +325,12 @@ public class TreinosPanel extends JPanel {
 		JButton btnCadastrar = new JButton("Cadastrar");
 		btnCadastrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				panelEditar.setVisible(true);
-				lblTituloEditar.setText("Cadastrar Exercício");
-				txtNomeExercicio.setText(null);
-				comboBoxAreaMuscular.setSelectedItem(null);
+				exercicioSelecionado = null;
+				dialogEditar.setTitle("Cadastrar Exercício");
+			    dialogEditar.setVisible(true);
+			    lblTituloEditar.setText("Cadastrar Exercício");
+			    txtNomeExercicio.setText("");
+			    comboBoxAreaMuscular.setSelectedIndex(0);
 			}
 		});
 		btnCadastrar.setBorder(new EmptyBorder(0, 0, 0, 0));
@@ -325,11 +344,16 @@ public class TreinosPanel extends JPanel {
 		btnEditar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int linha = tableExercicios.getSelectedRow();
-				Exercicio exercicio = model.getObjeto(linha);
+				if (linha < 0) {
+				    JOptionPane.showMessageDialog(TreinosPanel.this,"Selecione um exercício.");
+				    return;
+				}
+				exercicioSelecionado = model.getObjeto(linha);
 				lblTituloEditar.setText("Editar Exercício");
-				txtNomeExercicio.setText(exercicio.getNomeExercicio());
-				comboBoxAreaMuscular.setSelectedItem(exercicio.getAreaMuscular());
-				panelEditar.setVisible(true);
+				txtNomeExercicio.setText(exercicioSelecionado.getNomeExercicio());
+				comboBoxAreaMuscular.setSelectedItem(exercicioSelecionado.getAreaMuscular());
+				dialogEditar.setTitle("Editar Exercício");
+				dialogEditar.setVisible(true);
 			}
 		});
 		btnEditar.setForeground(new Color(255, 255, 255));
@@ -485,9 +509,10 @@ public class TreinosPanel extends JPanel {
 	    try {
 	        exercicios = new ExercicioDAO().listarTodos();
 	        exerciciosFiltrados = new ArrayList<>(exercicios);
-	        paginacao.setDados(exerciciosFiltrados);
+	        paginacao = new Paginacao<>(exerciciosFiltrados, exerciciosPorPagina);
+	        spinnerPagina.setModel(new SpinnerNumberModel(1, 1, Math.max(1, paginacao.getTotalPaginas()), 1));
 	        atualizarTabela();
-	        
+
 	    } catch (Exception e) {
 	        JOptionPane.showMessageDialog(this, e.getMessage());
 	    }
