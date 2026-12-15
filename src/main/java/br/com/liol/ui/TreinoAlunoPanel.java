@@ -56,7 +56,7 @@ public class TreinoAlunoPanel extends JPanel {
 		JButton btnVoltar = new JButton("←");
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
+				menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, aluno));
 			}
 		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));

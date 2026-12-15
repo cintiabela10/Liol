@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URL;
@@ -23,6 +25,9 @@ import br.com.liol.business.LoginBO;
 import br.com.liol.business.SessaoUsuario;
 import br.com.liol.entities.enums.Cargo;
 import br.com.liol.exceptions.NegocioException;
+import javax.swing.border.TitledBorder;
+import javax.swing.border.EtchedBorder;
+import javax.swing.border.BevelBorder;
 
 public class TelaLogin extends JFrame {
 
@@ -121,11 +126,26 @@ public class TelaLogin extends JFrame {
 		});
 
 		JButton btnEntrar = new JButton("Entrar");
+		btnEntrar.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnEntrar.setForeground(new Color(124, 77, 255));
 		btnEntrar.setBackground(new Color(255, 255, 255));
-		btnEntrar.setBounds(402, 331, 140, 40);
+		btnEntrar.setBounds(403, 340, 140, 40);
 		contentPane.add(btnEntrar);
 		getRootPane().setDefaultButton(btnEntrar);
+		
+		JButton btnSair = new JButton("Sair");
+		btnSair.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnSair.setForeground(new Color(124, 77, 255));
+		btnSair.setBackground(new Color(245, 245, 245));
+		btnSair.setBounds(420, 414, 105, 25);
+		contentPane.add(btnSair);
+		
+		btnSair.addActionListener(new ActionListener() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        System.exit(0);
+		    }
+		});
 
 		btnEntrar.addActionListener(e -> autenticarUsuario());
 	}

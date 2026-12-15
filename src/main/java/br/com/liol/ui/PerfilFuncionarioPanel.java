@@ -68,6 +68,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 	private JButton btnExcluir;
 	
 	private boolean modoCadastro;
+	private JLabel lblSalarioPreset;
 	private JLabel lblTitulo;
 	private JLabel lblDadosPessoais;
 	private JLabel lblCadastroSenha;
@@ -118,6 +119,15 @@ public class PerfilFuncionarioPanel extends JPanel {
 		panel.setBounds(73, 73, 623, 296);
 		add(panel);
 		panel.setLayout(null);
+		
+		lblSalarioPreset = new JLabel("Salário");
+		lblSalarioPreset.setBounds(140, 224, 131, 19);
+		lblSalarioPreset.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblSalarioPreset.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSalarioPreset.setOpaque(true);
+		lblSalarioPreset.setForeground(new Color(255, 255, 255));
+		lblSalarioPreset.setBackground(new Color(124, 77, 255));
+		panel.add(lblSalarioPreset);
 		
 		lblDadosPessoais = new JLabel("DADOS PESSOAIS");
 		lblDadosPessoais.setBounds(20, 20, 179, 20);
@@ -392,6 +402,9 @@ public class PerfilFuncionarioPanel extends JPanel {
 		add(rdbtnRecepcionista);
 
 		rdbtnRecepcionista.addActionListener(e -> {
+			if (modoCadastro) {
+				atualizarSalarioAutomatico();
+			}
 			textFieldCra.setVisible(false);
 			textFieldCra.setEnabled(false);
 			textFieldCref.setVisible(false);
@@ -410,6 +423,9 @@ public class PerfilFuncionarioPanel extends JPanel {
 		add(rdbtnInstrutor);
 
 		rdbtnInstrutor.addActionListener(e -> {
+			if (modoCadastro) {
+				atualizarSalarioAutomatico();
+			}
 			textFieldCref.setVisible(true);
 			textFieldCref.setEnabled(true);
 			textFieldCra.setVisible(false);
@@ -449,6 +465,9 @@ public class PerfilFuncionarioPanel extends JPanel {
 		add(rdbtnGerente);
 
 		rdbtnGerente.addActionListener(e -> {
+			if (modoCadastro) {
+				atualizarSalarioAutomatico();
+			}
 			textFieldCra.setVisible(true);
 			textFieldCra.setEnabled(true);
 			textFieldCref.setVisible(false);
@@ -805,6 +824,9 @@ public class PerfilFuncionarioPanel extends JPanel {
 	private void configurarModoTela() {
 	    if (modoCadastro) {
 	        lblTitulo.setText("Cadastrar Funcionário");
+	        textFieldSalario.setVisible(false);
+	        textFieldSalario.setEditable(false);
+	        lblSalarioPreset.setVisible(true);
 	        lblCadastroSenha.setVisible(true);
 	        lblSenha.setVisible(true);
 	        lblConfirmarSenha.setVisible(true);
@@ -814,9 +836,12 @@ public class PerfilFuncionarioPanel extends JPanel {
 	        passwordFieldConfirmarSenha.setVisible(true);
 	        passwordFieldConfirmarSenha.setEditable(true);
 	        passwordFieldConfirmarSenha.setBackground(new Color(25, 25, 25));
+	        
 
 	    } else {
 	        lblTitulo.setText("Perfil do Funcionário");
+	        textFieldSalario.setVisible(true);
+	        lblSalarioPreset.setVisible(false);
 	        lblCadastroSenha.setVisible(false);
 	        lblSenha.setVisible(false);
 	        lblConfirmarSenha.setVisible(false);
@@ -824,6 +849,21 @@ public class PerfilFuncionarioPanel extends JPanel {
 	        passwordFieldSenha.setEditable(false);
 	        passwordFieldConfirmarSenha.setVisible(false);
 	        passwordFieldConfirmarSenha.setEditable(false);
+	    }
+	}
+	
+	private void atualizarSalarioAutomatico() {
+	    if (rdbtnGerente.isSelected()) {
+	    	lblSalarioPreset.setText("R$ 5000.00");
+	    	textFieldSalario.setText("5000.00");
+
+	    } else if (rdbtnInstrutor.isSelected()) {
+	    	lblSalarioPreset.setText("R$ 2000.00");
+	    	textFieldSalario.setText("2000.00");
+
+	    } else if (rdbtnRecepcionista.isSelected()) {
+	    	lblSalarioPreset.setText("R$ 1542.00");
+	    	textFieldSalario.setText("1542.00");
 	    }
 	}
 }

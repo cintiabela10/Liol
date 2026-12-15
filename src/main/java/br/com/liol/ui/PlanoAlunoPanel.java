@@ -72,7 +72,7 @@ public class PlanoAlunoPanel extends JPanel {
 
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
+				menuBase.mostrarPainelTelaCheia(new PerfilAlunoPanel(menuBase, aluno));
 			}
 		});
 
