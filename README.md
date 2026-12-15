@@ -1,5 +1,10 @@
 # Projeto de Linguagem de Programação Orientada a Objetos - Tecnologia em Análise e Desenvolvimento de Sistemas - 2° período (manhã)
 
+```text
+Link para os slides da apresentação: https://docs.google.com/presentation/d/1KyljB-TRVK3gngVIXnZoft4b2ceBRBMedRVjshuxhqo/edit?usp=sharing
+Link para a pasta do Google Drive: https://drive.google.com/drive/folders/1GjKN2PxeNiBI6bylj1cn1GE5iZ_yDCjo?usp=sharing
+```
+
 # Liol
 Gestor de sistema de negócios de academia
 
@@ -21,6 +26,7 @@ O projeto segue o padrão de diretórios do **Apache Maven** combinado com uma *
 LIOL/
 ├── pom.xml                                  # Dependências Maven (MySQL Connector/J, Mail, BCrypt) e configuração do compilador
 ├── README.md                                # Documentação estrutural e guia de configuração
+├── ESCOPO.md                                # Documentação do escopo do projeto com informações relevantes referentes ao mesmo
 ├── .gitignore                               # Regras de arquivos locais ignorados pelo Git
 ├── database/                                # Scripts de banco de dados relacional
 │   └── schemaLiol.sql                       # Script DDL oficial do banco MySQL (tabelas, restrições, triggers e procedures)
