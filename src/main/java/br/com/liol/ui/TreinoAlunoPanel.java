@@ -176,7 +176,7 @@ public class TreinoAlunoPanel extends JPanel {
 		table.getColumnModel().getColumn(1).setPreferredWidth(80);
 		table.getColumnModel().getColumn(2).setPreferredWidth(92);
 		table.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		table.setForeground(new Color(124, 77, 255));
+		table.setForeground(Color.WHITE);
 		table.setBackground(new Color(0, 0, 0));
 		scrollPane.setViewportView(table);
 		scrollPane.getViewport().setBackground(Color.BLACK);
