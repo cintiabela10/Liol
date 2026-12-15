@@ -32,6 +32,8 @@ import javax.swing.table.JTableHeader;
 
 import br.com.liol.entities.RegistroPonto;
 import javax.swing.JOptionPane;
+
+import br.com.liol.business.SessaoUsuario;
 import br.com.liol.data.RegistroPontoDAO;
 import br.com.liol.exceptions.PersistenciaException;
 import br.com.liol.utils.ColunaTabela;
@@ -225,6 +227,28 @@ public class PontoPanel extends JPanel {
 		tableRegistroPontos.setModel(model);
 		atualizarTabela();
 		spinnerPagina.setModel(new SpinnerNumberModel(1, 1, paginacao.getTotalPaginas(), 1));
+		
+		JButton btnBaterPonto = new JButton("Registrar meu ponto");
+		btnBaterPonto.setBorder(null);
+		btnBaterPonto.setBackground(new Color(128, 0, 255));
+		btnBaterPonto.setForeground(new Color(255, 255, 255));
+		btnBaterPonto.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnBaterPonto.setBounds(256, 443, 168, 30);
+		add(btnBaterPonto);
+		
+		btnBaterPonto.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				RegistroPonto registro = new RegistroPonto();
+
+		        registro.setMatriculaFunc(
+		            SessaoUsuario.getFuncionario().getMatriculaFunc()
+		        );
+
+		        menuBase.mostrarPainelTelaCheia(
+		            new MeusPontosPanel(menuBase, registro)
+		        );
+			}
+		});
 	}
 
 	private void atualizarTabela() {

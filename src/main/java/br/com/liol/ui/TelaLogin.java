@@ -25,9 +25,6 @@ import br.com.liol.business.LoginBO;
 import br.com.liol.business.SessaoUsuario;
 import br.com.liol.entities.enums.Cargo;
 import br.com.liol.exceptions.NegocioException;
-import javax.swing.border.TitledBorder;
-import javax.swing.border.EtchedBorder;
-import javax.swing.border.BevelBorder;
 
 public class TelaLogin extends JFrame {
 

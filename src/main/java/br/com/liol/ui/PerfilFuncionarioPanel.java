@@ -20,7 +20,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 import javax.swing.JPasswordField;
 
-import br.com.liol.business.AlunoBO;
 import br.com.liol.business.FuncionarioBO;
 import br.com.liol.business.SessaoUsuario;
 import br.com.liol.entities.Funcionario;
@@ -28,7 +27,6 @@ import br.com.liol.entities.Gerente;
 import br.com.liol.entities.Instrutor;
 import br.com.liol.entities.Recepcionista;
 import br.com.liol.entities.enums.StatusFuncionario;
-import br.com.liol.entities.enums.StatusMatricula;
 import br.com.liol.exceptions.NegocioException;
 
 public class PerfilFuncionarioPanel extends JPanel {
@@ -528,8 +526,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		add(btnTerminar);
 		
 		Funcionario funcionarioLogado = SessaoUsuario.getFuncionario();
-		
-		if (funcionarioLogado.getMatriculaFunc().equals(funcionario.getMatriculaFunc())) {
+
+		if (funcionario != null && funcionarioLogado != null && funcionarioLogado.getMatriculaFunc().equals(funcionario.getMatriculaFunc())) {
 		    btnTerminar.setEnabled(false);
 		}
 		
